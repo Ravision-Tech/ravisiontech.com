@@ -3,7 +3,7 @@
 import { ComponentProps } from "react";
 
 interface PullProps extends ComponentProps<"div"> {
-  /** The furthest the child moves towards the mouse, in pixels */
+  /** Maximum movement in pixels */
   distance: number;
 }
 
@@ -13,9 +13,8 @@ const release = (e: React.PointerEvent<HTMLDivElement>) => {
 };
 
 /**
- * Pulls its child slightly towards the mouse while hovered. This wrapper stays put and only sets
- * `--pull-x` and `--pull-y`, so the movement can't feed back into itself. The child applies them with
- * `translate` and brings its own transition.
+ * Pulls its child towards the mouse while hovered. Only sets `--pull-x` and `--pull-y`; the child applies them
+ * with `translate`. The wrapper itself must not move, or the pull would feed back into its own measurements.
  */
 const Pull = ({ distance, ...props }: PullProps) => {
   const pull = (e: React.PointerEvent<HTMLDivElement>) => {

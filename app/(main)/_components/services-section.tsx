@@ -23,7 +23,7 @@ const ServicesSection = () => {
             key={i + 1}
             num={i + 1}
             service={service}
-            // The grid can't clip its cards, since they pop out past its edge, so the corner ones round themselves
+            // The grid can't use overflow-hidden because cards grow past its edge, so the corner cards are rounded instead
             className="max-md:first:rounded-t-[13px] max-md:last:rounded-b-[13px] md:first:rounded-tl-[13px] md:last:rounded-br-[13px] md:nth-2:rounded-tr-[13px] md:nth-[3]:rounded-bl-[13px]"
           />
         ))}

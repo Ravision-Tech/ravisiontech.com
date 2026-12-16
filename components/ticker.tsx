@@ -2,12 +2,6 @@
 
 import { useEffect, useRef } from "react";
 
-/*
- * An "autofocus" strip: the row glides to the next service, a teal reticle hunts and then snaps
- * onto it, and the word sharpens. Everything away from the centre drifts down, blurs and fades,
- * as if seen through a lens.
- */
-
 const ITEMS = ["Web Development", "Web Design", "E-Commerce", "SEO & Performance", "Maintenance", "Branding"];
 
 const SEGMENTS = 4;
@@ -20,7 +14,7 @@ const CORNER = 8;
 
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-// 1 = reticle wide open (hunting), 0 = locked; dips below 0 for a quick snap at the end
+// 1 = reticle open, 0 = locked. Dips below 0 to overshoot before settling.
 const reticleOpen = (p: number) => (p < 0.25 ? p / 0.25 : p < 0.8 ? 1 : (1 - p) / 0.2);
 
 const Ticker = () => {
@@ -99,7 +93,6 @@ const Ticker = () => {
       if (phase === "hold") {
         const held = now - t0;
         if (held < SNAP_MS) {
-          // the reticle overshoots inward, then settles: the "lock" click
           setReticle(widths[index], -0.35 * (1 - held / SNAP_MS));
         }
         if (held >= HOLD_MS) {
@@ -121,7 +114,7 @@ const Ticker = () => {
         if (p >= 1) {
           phase = "hold";
           t0 = now;
-          // Copies are identical, so jump back one segment to loop forever
+          // The copies are identical, so jumping back one segment loops seamlessly
           if (index >= 2 * len) {
             index -= len;
             offset += segmentWidth;
@@ -169,7 +162,6 @@ const Ticker = () => {
 
   const corner = "absolute top-1/2 left-1/2 border-primary";
   return (
-    // The whole band (background, hairlines and words) dissolves into the page at both edges
     <div className="relative z-[1] border-y border-border bg-card [mask-image:linear-gradient(90deg,transparent,black_25%,black_75%,transparent)]">
       <ul className="sr-only">
         {ITEMS.map((item) => (

@@ -6,14 +6,10 @@ import { cn } from "@/lib/utils";
 import Button, { type ButtonProps } from "./button";
 
 type LensButtonProps = ButtonProps & {
-  /** Function name shown inside the lens. Leave it out to turn the lens off, e.g. while loading. */
+  /** Function name shown inside the lens. Omit to disable the lens. */
   code?: string;
 };
 
-/*
- * Hovering opens a lens that follows the cursor and shows the code behind the button.
- * Pressing it, or focusing it with the keyboard, opens the lens all the way.
- */
 const LensButton = ({ code, className, children, ...props }: LensButtonProps) => {
   const lensRef = useRef<HTMLSpanElement>(null);
 
@@ -25,7 +21,7 @@ const LensButton = ({ code, className, children, ...props }: LensButtonProps) =>
     lens.style.setProperty("--y", `${e.clientY - rect.top}px`);
   };
 
-  // Place the closed lens under the cursor first, so it opens there instead of sliding in from its last spot
+  // Move the closed lens to the cursor first, so it opens there instead of sliding in from its last position
   const enterLens = (e: React.PointerEvent<HTMLElement>) => {
     const lens = lensRef.current;
     if (!lens) return;

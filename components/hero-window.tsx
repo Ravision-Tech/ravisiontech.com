@@ -88,18 +88,18 @@ const HeroWindow = () => {
   );
 };
 
-// The seam runs corner to corner as a loose S. All sizes are in viewBox units, roughly pixels.
-const SEAM_CURVE = 34; // how far the S swings either side of the diagonal
-const SEAM_LEAN = 12; // how far it bends towards the mouse
-const SEAM_REACH = 0.3; // how much of its length bends along, 0 to 1
-const SEAM_BLUR = 9; // how softly the two sides melt together
+// The seam is an S-curve from corner to corner. Sizes are in viewBox units.
+const SEAM_CURVE = 34;
+const SEAM_LEAN = 12;
+const SEAM_REACH = 0.3; // fraction of the seam that bends
+const SEAM_BLUR = 9;
 
 const DIAGONAL = Math.hypot(W, H);
 
-// `at` is where along the seam it bends (0 top right, 1 bottom left), `lean` is how far towards the code
+// `at`: where the seam bends, 0 (top right) to 1 (bottom left). `lean`: how far, positive towards the code.
 const sitePath = (at = 0.5, lean = 0) => {
   const points: string[] = [];
-  // Runs a little past both corners so the soft edge never shows its ends
+  // Extends past both corners so the blur doesn't fade the ends
   for (let i = -4; i <= 36; i++) {
     const t = i / 32;
     const offset = SEAM_CURVE * Math.sin(t * Math.PI * 2) + lean * Math.exp(-(((t - at) / SEAM_REACH) ** 2));
@@ -124,7 +124,7 @@ const SplitView = () => {
     const dt = Math.min((now - bend.time) / 1000, 1 / 30);
     bend.time = now;
 
-    // A loosely damped spring, so the seam gives a little and settles like something soft
+    // Damped spring
     bend.speed += ((target.lean - bend.lean) * 70 - bend.speed * 10) * dt;
     bend.lean += bend.speed * dt;
     bend.at += (target.at - bend.at) * (1 - Math.exp(-dt * 8));
@@ -147,7 +147,7 @@ const SplitView = () => {
     frameRef.current = requestAnimationFrame(animate);
   };
 
-  // offsetX/Y are measured before the window's tilt, so the bend follows the window's own axes
+  // offsetX/Y ignore the window's tilt, unlike clientX/Y
   const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const x = e.nativeEvent.offsetX / e.currentTarget.offsetWidth;
     const y = e.nativeEvent.offsetY / e.currentTarget.offsetHeight;
@@ -217,8 +217,8 @@ const BinaryCanvas = () => {
       );
     };
 
-    // Run the rain ahead so it's already falling on the first frame. Trails fade out within one
-    // window height, so only the last stretch needs painting.
+    // Fast-forward so the rain is already falling on the first frame. Earlier trails would have faded by
+    // now, so only the last stretch is painted.
     for (let step = rows * 6; step > 0; step--) {
       if (step <= rows) paint();
       fall();
@@ -242,12 +242,7 @@ const BinaryCanvas = () => {
   return <canvas ref={canvasRef} width={W} height={H} className="absolute inset-0 h-full w-full" />;
 };
 
-/*
- * The site half of the window: a calm skeleton page. Text is shown as word-sized blocks with a
- * ragged edge, and the pictures are small landscapes in the brand blues instead of grey boxes.
- */
-
-// [x, y, width] of every word, so lines break and space out like real copy
+// [x, y, width] of each word
 const HEADLINE_WORDS = [
   [22, 66, 46],
   [75, 66, 74],
@@ -322,7 +317,7 @@ const WebMockup = ({ siteRef }: { siteRef: React.Ref<SVGPathElement> }) => {
         <rect x="22" y="180" width="72" height="22" rx="6" fill="var(--brand)" />
         <rect x="38" y="189" width="40" height="4" rx="1.5" fill="#0a0a0a" />
 
-        {/* Hero picture: a sun over one hill */}
+        {/* Hero picture */}
         <g clipPath="url(#hero-window-picture)">
           <rect x="210" y="52" width="268" height="172" fill="#28335d" />
           <circle cx="300" cy="102" r="20" fill="var(--brand-light)" />

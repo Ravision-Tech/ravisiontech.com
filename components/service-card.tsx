@@ -14,32 +14,29 @@ const ServiceCard = ({ service, num, className }: ServiceCardProps) => {
   const ServiceIconComponent = service.icon as LucideIcon;
 
   return (
-    // Kept under the distance the card grows by, so it never uncovers the gap behind it
+    // Must stay smaller than the hover growth, or it uncovers the gap behind the card
     <Pull distance={5} className={className}>
       <div
         className={cn(
           "group relative flex h-full flex-col rounded-[inherit] bg-background p-10",
-          // Pops out over its neighbours. z-index jumps up at once but eases back down, so a card stays on
-          // top until it and its icon have settled, yet under the next one being hovered.
+          // z-index rises at once but eases back down, so a card stays above its neighbours until it has
+          // settled, yet below the next one being hovered
           "z-0 [transition:scale_350ms_cubic-bezier(0.34,1.4,0.64,1),translate_600ms_cubic-bezier(0.22,1,0.36,1),box-shadow_250ms_ease,background-color_250ms_ease,z-index_600ms_linear]",
           "hover:z-20 hover:scale-[1.04] hover:bg-muted hover:shadow-[0_0_0_1px_var(--border-bolder),0_24px_56px_var(--window-shadow)] hover:[transition-duration:350ms,600ms,250ms,250ms,0s]",
           "[translate:var(--pull-x,0px)_var(--pull-y,0px)] motion-reduce:hover:scale-100"
         )}
       >
-        {/* This box clips the icon, and grows past the corner on hover so the icon breaks out of the card. The
-            icon's own top and right change by the same amount, with the same timing, so it stays put.
-            Animating clip-path here instead made it flicker. */}
+        {/* Clips the icon, and grows past the corner on hover to let it out. The icon's top and right must change by
+            the same amount with the same timing to keep it in place. Animating clip-path instead flickers. */}
         <div className="pointer-events-none absolute top-0 right-0 bottom-0 left-0 -z-10 overflow-hidden rounded-[inherit] transition-[top,right] duration-[350ms] ease-out select-none group-hover:-top-24 group-hover:-right-24 motion-reduce:group-hover:top-0 motion-reduce:group-hover:right-0">
           <ServiceIconComponent
             className={cn(
               "absolute -top-8 -right-8 h-44 w-44 [mask-image:linear-gradient(to_top_right,rgba(0,0,0,0.25)_0%,black_65%)] stroke-2 text-primary opacity-[0.35] dark:opacity-[0.18]",
               "group-hover:top-16 group-hover:right-16 motion-reduce:group-hover:-top-8 motion-reduce:group-hover:-right-8",
               "[transition:top_350ms_var(--ease-out),right_350ms_var(--ease-out),scale_450ms_cubic-bezier(0.34,1.56,0.64,1),rotate_450ms_cubic-bezier(0.34,1.56,0.64,1),translate_1000ms_cubic-bezier(0.22,1,0.36,1),opacity_250ms_ease,color_250ms_ease]",
-              // Over twice the card's pull on top of its own, and slower, so the icon floats in front of it
               "[translate:calc(var(--pull-x,0px)*2.2)_calc(var(--pull-y,0px)*2.2)]",
-              // Narrower windows have less room beside the cards, so the icon stays clear of the page edge
+              // Keeps the icon clear of the page edge on narrower windows
               "max-xl:group-hover:[translate:calc(var(--pull-x,0px)*2.2-16px)_calc(var(--pull-y,0px)*2.2)]",
-              // Solid rather than see-through while it's out, so the card's edge doesn't show through it
               "group-hover:scale-105 group-hover:rotate-6 group-hover:text-[color-mix(in_srgb,var(--primary)_55%,var(--muted))] group-hover:opacity-100 dark:group-hover:opacity-100",
               "motion-reduce:group-hover:scale-100 motion-reduce:group-hover:rotate-0"
             )}
