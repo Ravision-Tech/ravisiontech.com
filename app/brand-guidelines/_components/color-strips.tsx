@@ -39,20 +39,20 @@ const ColorStrips = () => {
               style={{ backgroundColor: hex }}
               className={cn(
                 "group relative flex min-w-0 flex-1 cursor-pointer items-end outline-none first:flex-[1.5] max-md:h-24 max-md:flex-none",
-                "transition-[flex-grow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:flex-[1.9] focus-visible:flex-[1.9] motion-reduce:transition-none",
+                "transition-[flex-grow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:flex-[1.4] focus-visible:flex-[1.4] motion-reduce:transition-none max-lg:first:hover:flex-[1.8] lg:hover:flex-[1.9] lg:focus-visible:flex-[1.9]",
                 // The outer strips reach past the frame, so their slanted edges are cut off
                 "md:-skew-x-[8deg] md:first:-ml-10 md:last:-mr-10",
                 textClass
               )}
             >
-              <span className="flex w-full items-end justify-between gap-2 p-6 text-left md:skew-x-[8deg] group-first:md:pl-24 group-last:md:pr-4">
+              <span className="flex w-full items-end justify-between gap-2 p-6 text-left md:skew-x-[8deg] group-first:md:pl-24 group-last:md:pr-9">
                 <span>
                   <span className="block text-[1.05rem] font-bold tracking-[-0.01em] whitespace-nowrap">{name}</span>
                   <span className="font-mono-brand mt-1 block text-[0.8rem] opacity-80">
                     {copied === hex ? "Copied" : hex}
                   </span>
                 </span>
-                <Icon className="h-4 w-4 shrink-0 opacity-0 transition-opacity duration-200 group-last:hidden group-hover:opacity-100 group-focus-visible:opacity-100 max-md:opacity-70 max-md:group-last:block" />
+                <Icon className="h-4 w-4 shrink-0 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 max-md:opacity-70" />
               </span>
             </button>
           );
