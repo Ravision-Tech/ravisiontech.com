@@ -1,15 +1,11 @@
-"use client";
-
 import Button from "@/components/button";
 import MouseTrackedLogo from "@/components/mouse-tracked-logo";
-import { useIsMobile } from "@/lib/hooks/use-is-mobile";
 
 const NotFound = () => {
-  const isMobile = useIsMobile();
   return (
     <section className="relative z-[1] mx-auto flex max-w-[1200px] flex-1 items-center px-12 pt-16 pb-8 max-md:px-6">
       <div className="mt-4 flex w-full flex-col items-center justify-center gap-6 text-center md:mt-0">
-        <MouseTrackedLogo size={isMobile ? 120 : 160} />
+        <MouseTrackedLogo className="animate-blink-idle h-40 w-40 max-md:h-[120px] max-md:w-[120px]" />
 
         <div className="flex flex-col items-center gap-3">
           <h1 className="text-[clamp(4rem,8vw,8rem)] leading-[0.95] font-black tracking-[-0.04em] text-foreground">

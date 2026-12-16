@@ -262,9 +262,13 @@ html {
   .animate-shine {
     animation: shine 0.9s 0.2s ease-in-out both;
   }
+  .animate-blink-idle {
+    animation: blinkIdle 5s 1.5s ease-in-out infinite;
+  }
   @media (prefers-reduced-motion: reduce) {
     .animate-sketch,
-    .animate-shine {
+    .animate-shine,
+    .animate-blink-idle {
       animation: none;
     }
   }
@@ -293,6 +297,23 @@ html {
 @keyframes shine {
   to {
     left: 125%;
+  }
+}
+
+@keyframes blink {
+  50% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes blinkIdle {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.08);
   }
 }
 
