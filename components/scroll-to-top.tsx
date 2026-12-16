@@ -41,14 +41,15 @@ const ScrollToTop = () => {
       setVisible(window.scrollY > SCROLL_THRESHOLD);
 
       const wrapper = wrapperRef.current;
-      if (!wrapper) return;
       const footer = document.querySelector("footer");
-      const overlap = footer ? window.innerHeight - footer.getBoundingClientRect().top : 0;
+      if (!wrapper || !footer) return;
+      const overlap = window.innerHeight - footer.getBoundingClientRect().top;
       const highest = window.innerHeight - NAVBAR_HEIGHT - GAP - wrapper.offsetHeight;
       wrapper.style.bottom = `${clamp(overlap + GAP, GAP, highest)}px`;
 
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      wrapper.style.setProperty("--read", `${clamp(window.scrollY / (scrollable || 1), 0, 1) * 360}deg`);
+      // The iris is full once the footer comes into view
+      const scrollable = window.scrollY - overlap;
+      wrapper.style.setProperty("--read", `${clamp(window.scrollY / Math.max(scrollable, 1), 0, 1) * 360}deg`);
     };
 
     onScroll();

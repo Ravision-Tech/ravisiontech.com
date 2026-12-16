@@ -3,10 +3,10 @@ import { ArrowRightIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import CopyEmail from "./copy-email";
 import LensButton from "./lens-button";
-import MouseTrackedLogo from "./mouse-tracked-logo";
 import ScrollLink from "./scroll-link";
 
 const LINKS = [
+  { name: "Home", href: "/" },
   { name: "Services", href: "/#services" },
   { name: "Contact", href: "/#contact" },
   { name: "Brand Guidelines", href: "/brand-guidelines" },
@@ -42,18 +42,7 @@ const MobileMenu = ({ open, onClose }: { open: boolean; onClose: () => void }) =
         ))}
       </nav>
 
-      <div className="flex flex-1 items-center justify-center py-6 [@media(max-height:600px)]:hidden">
-        <div
-          className={cn(
-            "transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transition-none",
-            open ? "scale-y-100 delay-300" : "scale-y-0"
-          )}
-        >
-          <MouseTrackedLogo className="animate-blink-idle h-52 w-52" />
-        </div>
-      </div>
-
-      <div className="mt-auto flex flex-col items-center gap-3">
+      <div className="mt-auto flex flex-col items-center gap-3 pt-10">
         <LensButton href="/#contact" code="getInTouch" onClick={onClose} className="w-full py-4 text-[1rem]">
           Get in Touch
           <ArrowRightIcon className="h-4 w-4" />
