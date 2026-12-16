@@ -9,7 +9,6 @@ import { cn } from "@/lib/utils";
 const SMOOTHING = 0.06;
 
 interface MouseTrackedLogoProps {
-  /** Sets the size in pixels and how it blinks, such as `h-40 w-40 animate-blink-idle` */
   className?: string;
 }
 
