@@ -232,8 +232,9 @@ const BinaryCanvas = () => {
     if (!ctx) return;
 
     const fontSize = 11;
-    const cols = Math.floor(canvas.width / fontSize);
-    dropsRef.current = Array.from({ length: cols }, () => Math.floor(Math.random() * -(canvas.height / fontSize)));
+    const cols = Math.floor(W / fontSize);
+    const rows = Math.ceil(H / fontSize);
+    dropsRef.current = Array.from({ length: cols }, () => Math.floor(Math.random() * -rows));
 
     const dpr = window.devicePixelRatio || 1;
     canvas.width = W * dpr;
@@ -243,31 +244,40 @@ const BinaryCanvas = () => {
     ctx.fillStyle = CANVAS_BG;
     ctx.fillRect(0, 0, W, H);
 
-    const draw = () => {
-      tickRef.current++;
-      if (tickRef.current % 6 !== 0) {
-        frameRef.current = requestAnimationFrame(draw);
-        return;
-      }
-
+    const paint = () => {
       ctx.fillStyle = CANVAS_FADE;
       ctx.fillRect(0, 0, W, H);
       ctx.font = `${fontSize}px monospace`;
 
-      for (let i = 0; i < dropsRef.current.length; i++) {
-        const y = dropsRef.current[i] * fontSize;
-        if (y > 0 && y < H) {
-          ctx.fillStyle = CANVAS_TEXT;
-          ctx.fillText(Math.random() > 0.5 ? "1" : "0", i * fontSize, y);
-          ctx.fillStyle = `rgba(111,192,202,${Math.random() * 0.45 + 0.15})`;
-          ctx.fillText(Math.random() > 0.5 ? "1" : "0", i * fontSize, y - fontSize);
-        }
-        dropsRef.current[i]++;
-        if (dropsRef.current[i] * fontSize > H && Math.random() > 0.97) {
-          dropsRef.current[i] = Math.floor(Math.random() * -20);
-        }
-      }
+      dropsRef.current.forEach((drop, i) => {
+        const y = drop * fontSize;
+        if (y <= 0 || y >= H) return;
+        ctx.fillStyle = CANVAS_TEXT;
+        ctx.fillText(Math.random() > 0.5 ? "1" : "0", i * fontSize, y);
+        ctx.fillStyle = `rgba(111,192,202,${Math.random() * 0.45 + 0.15})`;
+        ctx.fillText(Math.random() > 0.5 ? "1" : "0", i * fontSize, y - fontSize);
+      });
+    };
 
+    const fall = () => {
+      dropsRef.current = dropsRef.current.map((drop) =>
+        drop * fontSize >= H && Math.random() > 0.97 ? Math.floor(Math.random() * -20) : drop + 1
+      );
+    };
+
+    // Run the rain ahead so it's already falling on the first frame. Trails fade out within one
+    // window height, so only the last stretch needs painting.
+    for (let step = rows * 6; step > 0; step--) {
+      if (step <= rows) paint();
+      fall();
+    }
+
+    const draw = () => {
+      tickRef.current++;
+      if (tickRef.current % 6 === 0) {
+        paint();
+        fall();
+      }
       frameRef.current = requestAnimationFrame(draw);
     };
 
