@@ -1,259 +1,179 @@
-"use client";
+import Image from "next/image";
 
+import NavLink from "@/components/nav-link";
 import { Branding } from "@/lib/branding";
 import { cn } from "@/lib/utils";
-import { AssetCard } from "./_components/asset-card";
-import { ColorSwatch } from "./_components/color-swatch";
-import { SectionDivider } from "./_components/section-divider";
-import { TableOfContents } from "./_components/table-of-contents";
+import ClearSpace from "./_components/clear-space";
+import ColorStrips from "./_components/color-strips";
+import DownloadLinks from "./_components/download-links";
+import LogoPreview from "./_components/logo-preview";
+import MisuseTiles from "./_components/misuse-tiles";
+import StretchyWord from "./_components/stretchy-word";
+
+const { logomarks, wordmarks, combinationmarks } = Branding.BrandAssets;
+
+const JUMP_LINKS = [
+  { name: "Colors", id: "color-palette" },
+  { name: "Mark", id: "logomark" },
+  { name: "Logos", id: "logos" },
+  { name: "Rules", id: "usage-notes" },
+];
+
+const LOGOS = [
+  {
+    id: "combinationmarks",
+    name: "Combinationmark",
+    use: "The mark and the name together. Reach for this one first.",
+    assets: combinationmarks,
+  },
+  {
+    name: "Combinationmark, long",
+    use: "The same pair on one line, for headers and wide layouts.",
+    assets: combinationmarks.long,
+  },
+  {
+    id: "wordmarks",
+    name: "Wordmark",
+    use: "Just the name, for places where width is limited.",
+    assets: wordmarks,
+  },
+  {
+    name: "Wordmark, long",
+    use: "The name on one line, for headers and wide layouts.",
+    assets: wordmarks.long,
+  },
+];
+
+const FORMATS = [
+  { name: "SVG", use: "For anything digital: websites, apps, and presentations. It stays sharp at any size." },
+  { name: "PNG", use: "For places that don't take SVG, like email and social posts." },
+  { name: "Print", use: "Get in touch and we'll send you print-ready files." },
+];
+
+interface SectionProps {
+  id: string;
+  title: React.ReactNode;
+  intro: string;
+  shaded?: boolean;
+  children: React.ReactNode;
+}
+
+const Section = ({ id, title, intro, shaded, children }: SectionProps) => (
+  <section id={id} className={cn("border-t border-border", shaded && "bg-card")}>
+    <div className="mx-auto max-w-[1200px] px-12 py-28 max-md:px-6 max-md:py-20">
+      <div className="mb-14 flex items-end justify-between gap-x-16 gap-y-4 max-md:mb-10 max-md:flex-col max-md:items-start">
+        <h2 className="text-[clamp(2.1rem,4.5vw,4rem)] leading-[1.04] font-extrabold tracking-[-0.035em]">{title}</h2>
+        <p className="max-w-[360px] text-[0.95rem] leading-[1.75] text-muted-foreground">{intro}</p>
+      </div>
+      {children}
+    </div>
+  </section>
+);
 
 const BrandGuidelinesPage = () => {
   return (
-    <main className="relative z-[1] w-full">
-      <div className="mx-auto max-w-[1200px] px-12 pb-24 max-md:px-6">
-        <section className="pt-36 pb-20">
-          <div className="flex flex-col gap-5">
-            <span className="font-mono text-[0.85rem] font-semibold text-primary">Ravision Tech</span>
-            <h1 className="text-[clamp(3rem,7vw,5.5rem)] leading-[0.95] font-black tracking-[-0.04em] text-foreground">
-              Brand Guidelines
-            </h1>
-            <p className="mt-3 max-w-[560px] text-[1rem] leading-[1.8] text-muted-foreground">
-              A reference for our visual identity including colors, logomarks, wordmarks, and combinationmarks. Use
-              these assets consistently to represent Ravision Tech across all touchpoints.
-            </p>
-          </div>
-        </section>
+    <div className="relative z-[1]">
+      <section className="mx-auto max-w-[1200px] px-12 pt-44 pb-28 max-md:px-6 max-md:pt-32 max-md:pb-20">
+        <h1 className="text-[clamp(3rem,9vw,7.5rem)] leading-[1.02] font-black tracking-[-0.045em]">
+          Look, but
+          <br />
+          don&apos;t <StretchyWord>stretch.</StretchyWord>
+        </h1>
+        <div className="mt-24 flex items-end justify-between gap-x-16 gap-y-10 max-md:mt-20 max-md:flex-col max-md:items-start">
+          <p className="max-w-[460px] text-[1.1rem] leading-[1.75] text-muted-foreground">
+            These are the {Branding.Name} brand guidelines: our colors, our logos, and the few rules for using them.
+            Copy or download anything you need.
+          </p>
+          <nav aria-label="On this page" className="flex shrink-0 gap-x-9 text-[0.95rem] font-semibold max-md:gap-x-7">
+            {JUMP_LINKS.map(({ name, id }) => (
+              <NavLink key={id} href={`/brand-guidelines#${id}`}>
+                {name}
+              </NavLink>
+            ))}
+          </nav>
+        </div>
+      </section>
 
-        <div className="flex items-start gap-16">
-          <aside className="sticky top-28 hidden h-fit w-40 shrink-0 xl:block">
-            <TableOfContents />
-          </aside>
-          <div className="flex min-w-0 flex-1 flex-col gap-20">
-            <section id="color-palette">
-              <SectionDivider label="01 · Color Palette" />
-              <div className="mt-8 flex flex-col gap-6">
-                <div>
-                  <h2 className="text-[1.4rem] font-bold tracking-[-0.02em] text-foreground">Primary Colors</h2>
-                  <p className="mt-1.5 text-[0.88rem] leading-[1.7] text-muted-foreground">
-                    The five colors that define the Ravision Tech brand. Light Blue is our primary accent.
-                  </p>
-                </div>
-                <div className="grid grid-cols-5 gap-3 max-lg:grid-cols-3 max-sm:grid-cols-2">
-                  {Branding.BrandColors.map((color) => (
-                    <ColorSwatch key={color.hex} {...color} />
-                  ))}
-                </div>
+      <Section
+        id="color-palette"
+        shaded
+        title="Our Color Palette"
+        intro="Light Blue is our main accent. Click any color to copy its hex code."
+      >
+        <ColorStrips />
+      </Section>
+
+      <Section
+        id="logomark"
+        title="Our Logomark"
+        intro="An eye cut from geometric facets. The brand's colors live inside it, so it works without the name beside it."
+      >
+        <div className="grid items-center gap-16 max-lg:gap-10 md:grid-cols-[1.1fr_1fr]">
+          <ClearSpace />
+          <div>
+            <dl className="flex flex-col gap-7">
+              <div>
+                <dt className="text-[1.15rem] font-bold tracking-[-0.01em]">Give it room</dt>
+                <dd className="mt-1.5 text-[0.95rem] leading-[1.75] text-muted-foreground">
+                  Keep a space as tall as the mark clear on every side. That&apos;s the x in the drawing.
+                </dd>
               </div>
-            </section>
-
-            <section id="logomark">
-              <SectionDivider label="02 · Logomark" />
-              <div className="mt-8 flex flex-col gap-6">
-                <div>
-                  <h2 className="text-[1.4rem] font-bold tracking-[-0.02em] text-foreground">Logo Icon</h2>
-                  <p className="mt-1.5 text-[0.88rem] leading-[1.7] text-muted-foreground">
-                    The standalone icon mark. Use on dark or light backgrounds where space is tight and a wordmark
-                    isn&apos;t needed.
-                  </p>
-                </div>
-                <div className="grid grid-cols-2 items-start gap-6 max-md:grid-cols-1">
-                  <AssetCard
-                    asset={Branding.BrandAssets.logomarks.logomark}
-                    label="Logomark"
-                    sublabel="For any background with enough contrast"
-                    bg="dark"
-                    imgClassName="max-w-[100px]"
+              <div>
+                <dt className="text-[1.15rem] font-bold tracking-[-0.01em]">Give it contrast</dt>
+                <dd className="mt-1.5 text-[0.95rem] leading-[1.75] text-muted-foreground">
+                  It works on dark and light backgrounds, as long as it stands out.
+                </dd>
+              </div>
+              <div>
+                <dt className="flex items-center gap-3 text-[1.15rem] font-bold tracking-[-0.01em]">
+                  Keep it 24px or wider
+                  <Image
+                    src={logomarks.logomark.svg}
+                    alt=""
+                    width={24}
+                    height={18}
+                    unoptimized
+                    className="select-none"
                   />
-                  <div className="flex flex-col gap-4 rounded-xl border border-border-muted bg-surface-card px-7 py-6">
-                    <div className="flex flex-col gap-2">
-                      <h3 className="text-[0.95rem] font-semibold tracking-[-0.01em] text-foreground">The Mark</h3>
-                      <p className="text-[0.82rem] leading-[1.7] text-muted-foreground">
-                        An eye, rendered in geometric facets. Sharp focus, precise craft, and the kind of attention that
-                        makes the difference between a site people leave and one they remember. The full brand palette
-                        lives inside the mark itself, so it works standalone without a wordmark.
-                      </p>
-                    </div>
-                    <ul className="flex flex-col gap-2.5 border-t border-border-muted pt-4">
-                      {[
-                        "Works on dark or light backgrounds as long as there is enough contrast.",
-                        "Minimum 24px rendered size",
-                        "Never recolor, separate, or modify individual parts.",
-                      ].map((rule) => (
-                        <li
-                          key={rule}
-                          className="flex items-start gap-2.5 text-[0.82rem] leading-[1.65] text-muted-foreground"
-                        >
-                          <span className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-primary opacity-60" />
-                          {rule}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
+                </dt>
+                <dd className="mt-1.5 text-[0.95rem] leading-[1.75] text-muted-foreground">
+                  That&apos;s it at 24px. Any smaller and it&apos;s just squinting.
+                </dd>
               </div>
-            </section>
-
-            <section id="wordmarks">
-              <SectionDivider label="03 · Wordmarks" />
-              <div className="mt-8 flex flex-col gap-10">
-                <div className="flex flex-col gap-6">
-                  <div>
-                    <h2 className="text-[1.4rem] font-bold tracking-[-0.02em] text-foreground">Wordmark</h2>
-                    <p className="mt-1.5 text-[0.88rem] leading-[1.7] text-muted-foreground">
-                      The compact wordmark. Use for contexts where horizontal space is limited.
-                    </p>
-                  </div>
-                  <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
-                    <AssetCard
-                      asset={Branding.BrandAssets.wordmarks.white}
-                      label="Wordmark (White)"
-                      sublabel="For dark backgrounds"
-                      bg="dark"
-                    />
-                    <AssetCard
-                      asset={Branding.BrandAssets.wordmarks.black}
-                      label="Wordmark (Dark)"
-                      sublabel="For light backgrounds"
-                      bg="light"
-                    />
-                  </div>
-                </div>
-
-                <div className="flex flex-col gap-6">
-                  <div>
-                    <h2 className="text-[1.4rem] font-bold tracking-[-0.02em] text-foreground">Wordmark (Long)</h2>
-                    <p className="mt-1.5 text-[0.88rem] leading-[1.7] text-muted-foreground">
-                      The extended wordmark spelling out the full brand name. Preferred for headers and wide layouts.
-                    </p>
-                  </div>
-                  <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
-                    <AssetCard
-                      asset={Branding.BrandAssets.wordmarks.long.white}
-                      label="Long Wordmark (White)"
-                      sublabel="For dark backgrounds"
-                      bg="dark"
-                    />
-                    <AssetCard
-                      asset={Branding.BrandAssets.wordmarks.long.black}
-                      label="Long Wordmark (Black)"
-                      sublabel="For light backgrounds"
-                      bg="light"
-                    />
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <section id="combinationmarks">
-              <SectionDivider label="04 · Combinationmarks" />
-              <div className="mt-8 flex flex-col gap-10">
-                <div className="flex flex-col gap-6">
-                  <div>
-                    <h2 className="text-[1.4rem] font-bold tracking-[-0.02em] text-foreground">Combinationmark</h2>
-                    <p className="mt-1.5 text-[0.88rem] leading-[1.7] text-muted-foreground">
-                      The full lockup including the logomark and wordmark together. Preferred for primary brand
-                      applications like headers, presentations, and marketing materials.
-                    </p>
-                  </div>
-                  <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
-                    <AssetCard
-                      asset={Branding.BrandAssets.combinationmarks.white}
-                      label="Combinationmark (White)"
-                      sublabel="For dark backgrounds"
-                      bg="dark"
-                    />
-                    <AssetCard
-                      asset={Branding.BrandAssets.combinationmarks.black}
-                      label="Combinationmark (Black)"
-                      sublabel="For light backgrounds"
-                      bg="light"
-                    />
-                  </div>
-                </div>
-
-                <div className="flex flex-col gap-6">
-                  <div>
-                    <h2 className="text-[1.4rem] font-bold tracking-[-0.02em] text-foreground">
-                      Combinationmark (Long)
-                    </h2>
-                    <p className="mt-1.5 text-[0.88rem] leading-[1.7] text-muted-foreground">
-                      The extended combinationmark. Preferred for headers and wide layouts.
-                    </p>
-                  </div>
-                  <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
-                    <AssetCard
-                      asset={Branding.BrandAssets.combinationmarks.long.white}
-                      label="Long Combinationmark (White)"
-                      sublabel="For dark backgrounds"
-                      bg="dark"
-                    />
-                    <AssetCard
-                      asset={Branding.BrandAssets.combinationmarks.long.black}
-                      label="Long Combinationmark (Black)"
-                      sublabel="For light backgrounds"
-                      bg="light"
-                    />
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <section id="usage-notes">
-              <SectionDivider label="05 · Usage Notes" />
-              <div className="mt-8 grid grid-cols-3 gap-4 max-md:grid-cols-1">
-                {[
-                  {
-                    title: "Do",
-                    items: [
-                      "Use the light/white version on dark or brand-colored backgrounds",
-                      "Use the dark/black version on white or light backgrounds",
-                      "Maintain clear space equal to the logomark height around all marks",
-                      "Scale proportionally and never stretch or squish",
-                    ],
-                    accent: "border-primary/40 bg-primary/5",
-                    labelColor: "text-primary",
-                  },
-                  {
-                    title: "Don't",
-                    items: [
-                      "Don't place black marks on dark backgrounds or light marks on white",
-                      "Don't rotate, skew, or add effects to brand marks",
-                      "Don't use low-resolution versions where SVGs are available",
-                      "Don't recreate or alter the logomark geometry",
-                    ],
-                    accent: "border-destructive/30 bg-destructive/5",
-                    labelColor: "text-destructive",
-                  },
-                  {
-                    title: "Formats",
-                    items: [
-                      "SVG: preferred for all digital uses (web, UI, presentations)",
-                      "PNG: use when SVG is not supported (social, email)",
-                      "Always use the highest-quality asset available for the context",
-                      "Contact the team for print-ready formats",
-                    ],
-                    accent: "border-border-muted bg-surface-card",
-                    labelColor: "text-muted-foreground",
-                  },
-                ].map(({ title, items, accent, labelColor }) => (
-                  <div key={title} className={cn("rounded-xl border p-6", accent)}>
-                    <p className={cn("mb-4 font-mono text-[0.8rem] font-semibold", labelColor)}>{title}</p>
-                    <ul className="flex flex-col gap-3">
-                      {items.map((item) => (
-                        <li key={item} className="flex gap-2.5 text-[0.82rem] leading-[1.65] text-muted-foreground">
-                          <span className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-current opacity-40" />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </section>
+            </dl>
+            <div className="mt-9">
+              <DownloadLinks asset={logomarks.logomark} label="Logomark" />
+            </div>
           </div>
         </div>
-      </div>
-    </main>
+      </Section>
+
+      <Section id="logos" shaded title="Our Logos" intro="Every logo comes in both. Move across one to see it switch.">
+        <div className="grid gap-x-8 gap-y-16 md:grid-cols-2">
+          {LOGOS.map(({ id, name, use, assets }) => (
+            <div key={name} id={id} className="scroll-mt-24">
+              <LogoPreview white={assets.white} black={assets.black} />
+              <h3 className="mt-6 text-[1.15rem] font-bold tracking-[-0.01em]">{name}</h3>
+              <p className="mt-1.5 mb-5 text-[0.95rem] leading-[1.7] text-muted-foreground">{use}</p>
+              <DownloadLinks asset={assets.white} label="White" />
+              <DownloadLinks asset={assets.black} label="Black" />
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="usage-notes" title="Usage Notes" intro="Hover or tap one to put it right.">
+        <MisuseTiles />
+        <dl className="mt-20 grid gap-x-8 gap-y-8 border-t border-border pt-10 md:grid-cols-3">
+          {FORMATS.map(({ name, use }) => (
+            <div key={name}>
+              <dt className="text-[1.15rem] font-bold tracking-[-0.01em]">{name}</dt>
+              <dd className="mt-1.5 max-w-[320px] text-[0.95rem] leading-[1.75] text-muted-foreground">{use}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+    </div>
   );
 };
 
