@@ -10,6 +10,14 @@ export type ContactField = keyof ContactDraft;
 
 export const EMPTY_DRAFT: ContactDraft = { name: "", business: "", email: "", service: "", details: "" };
 
+export const MAX_LENGTH: Record<ContactField, number> = {
+  name: 100,
+  business: 100,
+  email: 254,
+  service: 100,
+  details: 5000,
+};
+
 const PERSONAL_EMAIL =
   /^(gmail|googlemail|yahoo|ymail|hotmail|outlook|live|msn|icloud|me|mac|aol|proton|protonmail|pm|gmx|mail|zoho|yandex|comcast)\./i;
 

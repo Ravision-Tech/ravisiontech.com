@@ -8,7 +8,7 @@ import { GoogleReCaptchaProvider, useGoogleReCaptcha } from "react-google-recapt
 
 import ServicePicker from "@/components/contact-form/service-picker";
 import LensButton from "@/components/lens-button";
-import { ContactDraft, ContactField, EMPTY_DRAFT } from "@/lib/helpers/contact-draft";
+import { ContactDraft, ContactField, EMPTY_DRAFT, MAX_LENGTH } from "@/lib/helpers/contact-draft";
 import { cn } from "@/lib/utils";
 import { inputClass, labelClass } from "../../lib/helpers/contact-form-field-styles";
 
@@ -128,6 +128,7 @@ const ContactFormInner = ({ onDraftChange, onFieldFocus, onSent }: ContactFormEv
             className={inputClass}
             type="text"
             name="name"
+            maxLength={MAX_LENGTH.name}
             placeholder="John Smith"
             autoComplete="name"
             required
@@ -142,6 +143,7 @@ const ContactFormInner = ({ onDraftChange, onFieldFocus, onSent }: ContactFormEv
             className={inputClass}
             type="text"
             name="business"
+            maxLength={MAX_LENGTH.business}
             placeholder="Smith & Co."
             autoComplete="organization"
           />
@@ -157,6 +159,7 @@ const ContactFormInner = ({ onDraftChange, onFieldFocus, onSent }: ContactFormEv
           className={inputClass}
           type="email"
           name="email"
+          maxLength={MAX_LENGTH.email}
           placeholder="john@company.com"
           autoComplete="email"
           required
@@ -173,6 +176,7 @@ const ContactFormInner = ({ onDraftChange, onFieldFocus, onSent }: ContactFormEv
           id="details"
           className={cn(inputClass, "min-h-[120px] resize-y")}
           name="details"
+          maxLength={MAX_LENGTH.details}
           placeholder="What your business does and what the site should help with. A sentence or two is plenty."
           required
         />
