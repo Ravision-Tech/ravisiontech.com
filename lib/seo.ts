@@ -1,61 +1,43 @@
-import type { LocalBusiness, Organization, Service, WithContext } from "schema-dts";
+import type { Graph } from "schema-dts";
 
 import { Branding } from "./branding";
-import { DomainURL, GitHubURL, InstagramURL, LinkedInURL } from "./links";
+import { DomainURL, GitHubURL, InstagramURL, LinkedInURL, YouTubeURL } from "./links";
+import { SERVICES } from "./services";
 
-const JsonLd: WithContext<Organization> = {
+export const SiteDescription = `${Branding.Name} builds high-performance websites that rank in search and keep people looking. Custom web development, design, e-commerce, and SEO.`;
+
+const organizationId = `${DomainURL}/#organization`;
+
+export const StructuredData: Graph = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: Branding.Name,
-  url: DomainURL,
-  logo: `${DomainURL}/branding/logomarks/ravision-tech-logomark.svg`,
-  sameAs: [InstagramURL, LinkedInURL, GitHubURL],
-};
-
-const LocalBusiness: WithContext<LocalBusiness> = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  name: Branding.Name,
-  description: `${Branding.Name} builds high-performance websites that rank in search and keep people staring. Custom web development, design, e-commerce, and SEO.`,
-  url: DomainURL,
-  email: Branding.Email,
-  areaServed: "Worldwide",
-  priceRange: "$$",
-};
-
-const Services: WithContext<Service>[] = [
-  {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    serviceType: "Web Development",
-    provider: { "@type": "Organization", name: Branding.Name },
-    description: "Fast, modern, and built to scale. Clean code with the latest tech stack.",
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    serviceType: "Web Design",
-    provider: { "@type": "Organization", name: Branding.Name },
-    description: "Pixel-perfect, brand-led designs built for real users.",
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    serviceType: "E-Commerce",
-    provider: { "@type": "Organization", name: Branding.Name },
-    description: "Online stores built to sell, optimized from first click to confirmation.",
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    serviceType: "SEO & Performance",
-    provider: { "@type": "Organization", name: Branding.Name },
-    description: "Core Web Vitals and on-page SEO baked in from day one.",
-  },
-];
-
-export const StructuredData = {
-  JsonLd,
-  LocalBusiness,
-  Services,
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": organizationId,
+      name: Branding.Name,
+      legalName: Branding.LegalName,
+      description: SiteDescription,
+      url: DomainURL,
+      email: Branding.Email,
+      logo: `${DomainURL}${Branding.BrandAssets.logomarks.logomark.png}`,
+      areaServed: "Worldwide",
+      sameAs: [InstagramURL, LinkedInURL, GitHubURL, YouTubeURL],
+      makesOffer: SERVICES.map(({ name, desc }) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name,
+          description: desc,
+          provider: { "@id": organizationId },
+        },
+      })),
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${DomainURL}/#website`,
+      name: Branding.Name,
+      url: DomainURL,
+      publisher: { "@id": organizationId },
+    },
+  ],
 };
