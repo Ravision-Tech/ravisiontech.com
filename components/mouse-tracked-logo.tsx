@@ -3,12 +3,9 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 
+import { lookToward } from "@/lib/helpers/look-toward";
 import { cn } from "@/lib/utils";
 
-// How far the eye can move, as a share of the logo's width
-const EYE_REACH = 5 / 34;
-// Keeps the pupil from disappearing under the eyelids
-const VERTICAL_REACH = 0.6;
 const SMOOTHING = 0.06;
 
 interface MouseTrackedLogoProps {
@@ -37,12 +34,7 @@ const MouseTrackedLogo = ({ className }: MouseTrackedLogoProps) => {
     const look = (e: PointerEvent) => {
       const container = containerRef.current;
       if (!container?.offsetWidth) return;
-      const rect = container.getBoundingClientRect();
-      const dx = e.clientX - (rect.left + rect.width / 2);
-      const dy = e.clientY - (rect.top + rect.height / 2);
-      const scale = Math.min(1, (container.offsetWidth * EYE_REACH) / (Math.hypot(dx, dy) || 1));
-      target.x = dx * scale;
-      target.y = dy * scale * VERTICAL_REACH;
+      Object.assign(target, lookToward(container.getBoundingClientRect(), e.clientX, e.clientY));
       if (!frame) frame = requestAnimationFrame(step);
     };
 

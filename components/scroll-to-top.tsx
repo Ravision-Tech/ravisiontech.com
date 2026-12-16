@@ -24,6 +24,7 @@ const faces: { rotate: string; brightness: number; content?: React.ReactNode }[]
 const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
 
 const GAP = 24;
+const NAVBAR_HEIGHT = 64;
 
 const ScrollToTop = () => {
   const [visible, setVisible] = useState(false);
@@ -38,7 +39,8 @@ const ScrollToTop = () => {
       if (!button) return;
       const footer = document.querySelector("footer");
       const overlap = footer ? window.innerHeight - footer.getBoundingClientRect().top : 0;
-      button.style.bottom = `${overlap > 0 ? overlap + GAP : GAP}px`;
+      const highest = window.innerHeight - NAVBAR_HEIGHT - GAP - button.offsetHeight;
+      button.style.bottom = `${clamp(overlap + GAP, GAP, highest)}px`;
     };
 
     onScroll();
