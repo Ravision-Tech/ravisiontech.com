@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { LockIcon } from "lucide-react";
 
+import BrowserBar from "@/components/browser-bar";
 import Pull from "@/components/pull";
 
 const W = 500;
@@ -52,30 +52,7 @@ const HeroWindow = () => {
           cursor: "default",
         }}
       >
-        <div
-          className="flex items-center gap-2 px-3.5"
-          style={{ height: 36, borderBottom: "1px solid var(--border-subtle)", borderRadius: "10px 10px 0 0" }}
-        >
-          <div className="flex shrink-0 gap-1.5">
-            <div className="h-2.5 w-2.5 rounded-full" style={{ background: "var(--dot-red)" }} />
-            <div className="h-2.5 w-2.5 rounded-full" style={{ background: "var(--dot-yellow)" }} />
-            <div className="h-2.5 w-2.5 rounded-full" style={{ background: "var(--dot-green)" }} />
-          </div>
-          <div
-            className="mx-2 flex flex-1 items-center gap-1.5 px-2.5"
-            style={{
-              height: 20,
-              background: "var(--surface-elevated)",
-              borderRadius: 4,
-              border: "1px solid var(--border-muted)",
-            }}
-          >
-            <LockIcon className="h-2 w-2 text-faint opacity-80" />
-            <span className="truncate text-faint select-none" style={{ fontSize: 9, fontFamily: "monospace" }}>
-              your-business.com
-            </span>
-          </div>
-        </div>
+        <BrowserBar address="your-business.com" />
 
         <div
           className="relative overflow-hidden"

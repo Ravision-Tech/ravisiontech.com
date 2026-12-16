@@ -1,11 +1,20 @@
+import { escapeHtml } from "@/lib/helpers/email-safety";
+
 interface EmailTemplateProps {
   name: string;
+  business: string;
   email: string;
   service: string;
-  detailsEscaped: string;
+  details: string;
 }
 
-const BuildEmailHtml = ({ name, email, service, detailsEscaped }: EmailTemplateProps) => {
+const BuildEmailHtml = (props: EmailTemplateProps) => {
+  const name = escapeHtml(props.name);
+  const business = escapeHtml(props.business);
+  const email = escapeHtml(props.email);
+  const service = escapeHtml(props.service);
+  const details = escapeHtml(props.details).replace(/\r?\n/g, "<br>");
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -36,6 +45,7 @@ const BuildEmailHtml = ({ name, email, service, detailsEscaped }: EmailTemplateP
                   <td style="padding-bottom:20px;">
                     <p style="margin:0 0 4px;font-size:11px;font-weight:bold;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;font-family:Arial,Helvetica,sans-serif;">From</p>
                     <p style="margin:0;font-size:17px;font-weight:bold;color:#0f172a;font-family:Arial,Helvetica,sans-serif;">${name}</p>
+                    ${business ? `<p style="margin:3px 0 0;font-size:14px;color:#334155;font-family:Arial,Helvetica,sans-serif;">${business}</p>` : ""}
                   </td>
                 </tr>
 
@@ -58,7 +68,7 @@ const BuildEmailHtml = ({ name, email, service, detailsEscaped }: EmailTemplateP
                 <tr>
                   <td style="padding-top:24px;">
                     <p style="margin:0 0 12px;font-size:11px;font-weight:bold;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;font-family:Arial,Helvetica,sans-serif;">Project Details</p>
-                    <p style="margin:0;font-size:15px;line-height:1.7;color:#334155;font-family:Arial,Helvetica,sans-serif;">${detailsEscaped}</p>
+                    <p style="margin:0;font-size:15px;line-height:1.7;color:#334155;font-family:Arial,Helvetica,sans-serif;">${details}</p>
                   </td>
                 </tr>
 

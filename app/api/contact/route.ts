@@ -1,16 +1,26 @@
 import { NextResponse } from "next/server";
 import { google } from "googleapis";
 
+import { encodeHeader, isEmail, toSingleLine } from "@/lib/helpers/email-safety";
 import BuildEmailHtml from "./emailTemplate";
 
 const TO = process.env.CONTACT_EMAIL_TO!;
 
 export async function POST(req: Request) {
   try {
-    const { firstName, lastName, email, service, details, captchaToken, captchaVersion } = await req.json();
+    const { captchaToken, captchaVersion, ...fields } = await req.json();
+    const name = toSingleLine(fields.name);
+    const business = toSingleLine(fields.business);
+    const email = toSingleLine(fields.email);
+    const service = toSingleLine(fields.service);
+    const details = String(fields.details ?? "").trim();
 
-    if (!firstName || !email || !service || !details) {
+    if (!name || !email || !service || !details) {
       return NextResponse.json({ error: "Missing required fields." }, { status: 400 });
+    }
+
+    if (!isEmail(email)) {
+      return NextResponse.json({ error: "Invalid email address." }, { status: 400 });
     }
 
     const secretKey =
@@ -44,23 +54,16 @@ export async function POST(req: Request) {
 
     const gmail = google.gmail({ version: "v1", auth });
 
-    const name = [firstName, lastName].filter(Boolean).join(" ");
-    const subjectText = `New Inquiry: ${name} - ${service}`;
-    const subject = `=?UTF-8?B?${Buffer.from(subjectText).toString("base64")}?=`;
+    const subject = encodeHeader(`New Inquiry: ${business ? `${name} (${business})` : name} - ${service}`);
 
-    const detailsEscaped = details
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/\n/g, "<br>");
-
-    const htmlBody = BuildEmailHtml({ name, email, service, detailsEscaped });
+    const htmlBody = BuildEmailHtml({ name, business, email, service, details });
 
     const plainBody = [
       `New Contact Form Inquiry`,
       `==================`,
       ``,
       `From:    ${name} <${email}>`,
+      ...(business ? [`Business: ${business}`] : []),
       `Service: ${service}`,
       ``,
       `Details`,
@@ -79,9 +82,9 @@ export async function POST(req: Request) {
 
     const raw = Buffer.from(
       [
-        `From: ${name} via Contact Form <${TO}>`,
+        `From: ${encodeHeader(`${name} via Contact Form`)} <${TO}>`,
         `To: ${TO}`,
-        `Reply-To: ${name} <${email}>`,
+        `Reply-To: ${encodeHeader(name)} <${email}>`,
         `Subject: ${subject}`,
         `MIME-Version: 1.0`,
         `Content-Type: multipart/alternative; boundary="${boundary}"`,
