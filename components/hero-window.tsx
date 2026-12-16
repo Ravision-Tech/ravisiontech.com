@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { LockIcon } from "lucide-react";
 
+import Pull from "@/components/pull";
+
 const W = 500;
 const H = 390;
 
@@ -10,32 +12,13 @@ const CANVAS_BG = "#090c0c";
 const CANVAS_FADE = "rgba(9, 12, 12, 0.15)";
 const CANVAS_TEXT = "#a0dde6";
 
-// How far the window leans towards the mouse while hovered, in pixels
-const PULL = 10;
-
 const HeroWindow = () => {
   const [hovered, setHovered] = useState(false);
-  const windowRef = useRef<HTMLDivElement>(null);
-
-  const pull = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== "mouse" || !windowRef.current) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // Measured from the wrapper, which never moves, so the pull can't feed back into itself
-    const rect = e.currentTarget.getBoundingClientRect();
-    const toward = (position: number) => Math.max(-1, Math.min(1, position * 2 - 1)) * PULL;
-    const x = toward((e.clientX - rect.left) / rect.width);
-    const y = toward((e.clientY - rect.top) / rect.height);
-    windowRef.current.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
-  };
-  const release = () => {
-    if (windowRef.current) windowRef.current.style.translate = "0px 0px";
-  };
 
   return (
-    <div
+    <Pull
+      distance={10}
       aria-hidden
-      onPointerMove={pull}
-      onPointerLeave={release}
       className="relative w-full"
       style={{
         animation: "windowFadeIn 0.7s 0.42s ease both",
@@ -52,7 +35,6 @@ const HeroWindow = () => {
       />
 
       <div
-        ref={windowRef}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
         style={{
@@ -63,6 +45,7 @@ const HeroWindow = () => {
           boxShadow: hovered
             ? "0 48px 96px var(--window-shadow-hover), 0 0 0 1px var(--border-bolder), 0 0 50px var(--brand-glow)"
             : "0 32px 72px var(--window-shadow), 0 0 0 1px var(--border-subtle)",
+          translate: "var(--pull-x, 0px) var(--pull-y, 0px)",
           transform: hovered ? "rotate(2deg) scale(1.02)" : "rotate(3deg)",
           transition:
             "transform 0.45s cubic-bezier(0.34,1.56,0.64,1), translate 0.6s cubic-bezier(0.22,1,0.36,1), box-shadow 0.4s ease",
@@ -101,7 +84,7 @@ const HeroWindow = () => {
           <SplitView />
         </div>
       </div>
-    </div>
+    </Pull>
   );
 };
 

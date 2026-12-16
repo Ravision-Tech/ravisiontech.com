@@ -17,9 +17,15 @@ const ServicesSection = () => {
         </p>
       </div>
 
-      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-[14px] border border-border bg-border max-md:grid-cols-1">
+      <div className="grid grid-cols-2 gap-px rounded-[14px] border border-border bg-border max-md:grid-cols-1">
         {SERVICES.map((service, i) => (
-          <ServiceCard key={i + 1} num={i + 1} service={service} />
+          <ServiceCard
+            key={i + 1}
+            num={i + 1}
+            service={service}
+            // The grid can't clip its cards, since they pop out past its edge, so the corner ones round themselves
+            className="max-md:first:rounded-t-[13px] max-md:last:rounded-b-[13px] md:first:rounded-tl-[13px] md:last:rounded-br-[13px] md:nth-2:rounded-tr-[13px] md:nth-[3]:rounded-bl-[13px]"
+          />
         ))}
       </div>
     </section>
