@@ -6,7 +6,7 @@ import { CheckIcon, ChevronDownIcon, Loader2Icon, SendHorizonalIcon } from "luci
 import ReCAPTCHA from "react-google-recaptcha";
 import { GoogleReCaptchaProvider, useGoogleReCaptcha } from "react-google-recaptcha-v3";
 
-import Button from "@/components/button";
+import LensButton from "@/components/lens-button";
 import { cn } from "@/lib/utils";
 import { inputClass, labelClass } from "../../lib/helpers/contact-form-field-styles";
 
@@ -166,8 +166,9 @@ const ContactFormInner = () => {
         </div>
       )}
 
-      <Button
+      <LensButton
         type="submit"
+        code={sent || loading ? undefined : "sendMessage"}
         disabled={sent || loading}
         className={cn(
           "w-full border-none py-4 text-[0.9rem]",
@@ -192,7 +193,7 @@ const ContactFormInner = () => {
             <SendHorizonalIcon className="w-4" />
           </span>
         )}
-      </Button>
+      </LensButton>
 
       {error && <p className="text-center font-mono text-[0.85rem] text-red-500">{error}</p>}
       <div className="flex flex-row items-center justify-center">

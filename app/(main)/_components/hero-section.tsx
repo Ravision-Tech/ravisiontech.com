@@ -1,3 +1,5 @@
+import { ArrowRightIcon } from "lucide-react";
+
 import CopyEmail from "@/components/copy-email";
 import HeroWindow from "@/components/hero-window";
 import LensButton from "@/components/lens-button";
@@ -30,7 +32,10 @@ const HeroSection = () => {
             className="animate-fade-up flex flex-wrap items-center gap-x-6 gap-y-4"
             style={{ animationDelay: "0.32s" }}
           >
-            <LensButton />
+            <LensButton href="#contact" code="getInTouch">
+              Get in Touch
+              <ArrowRightIcon className="h-4 w-4" />
+            </LensButton>
             <CopyEmail />
           </div>
         </div>

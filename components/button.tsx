@@ -17,7 +17,7 @@ type CommonProps = {
 type AsButton = CommonProps & ComponentPropsWithoutRef<"button"> & { href?: never };
 type AsLink = CommonProps & { href: string } & Omit<ComponentPropsWithoutRef<typeof ScrollLink>, "href" | "children">;
 
-type ButtonProps = AsButton | AsLink;
+export type ButtonProps = AsButton | AsLink;
 
 const Button = ({ variant = "primary", className, children, ...props }: ButtonProps) => {
   const classes = cn(
