@@ -10,43 +10,32 @@ const CANVAS_BG = "#090c0c";
 const CANVAS_FADE = "rgba(9, 12, 12, 0.15)";
 const CANVAS_TEXT = "#a0dde6";
 
-// How far the window leans towards the mouse, in pixels
+// How far the window leans towards the mouse while hovered, in pixels
 const PULL = 10;
 
 const HeroWindow = () => {
   const [hovered, setHovered] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
   const windowRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  const pull = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse" || !windowRef.current) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const pull = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse" || !rootRef.current || !windowRef.current) return;
-      // Measured from the wrapper, which never moves, so the pull can't feed back into itself
-      const rect = rootRef.current.getBoundingClientRect();
-      if (rect.width === 0 || rect.bottom < 0) return;
-      const toward = (distance: number, range: number) => Math.max(-1, Math.min(1, distance / range)) * PULL;
-      const x = toward(e.clientX - (rect.left + rect.width / 2), window.innerWidth / 2);
-      const y = toward(e.clientY - (rect.top + rect.height / 2), window.innerHeight / 2);
-      windowRef.current.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
-    };
-    const release = () => {
-      if (windowRef.current) windowRef.current.style.translate = "0px 0px";
-    };
-
-    window.addEventListener("pointermove", pull, { passive: true });
-    document.documentElement.addEventListener("pointerleave", release);
-    return () => {
-      window.removeEventListener("pointermove", pull);
-      document.documentElement.removeEventListener("pointerleave", release);
-    };
-  }, []);
+    // Measured from the wrapper, which never moves, so the pull can't feed back into itself
+    const rect = e.currentTarget.getBoundingClientRect();
+    const toward = (position: number) => Math.max(-1, Math.min(1, position * 2 - 1)) * PULL;
+    const x = toward((e.clientX - rect.left) / rect.width);
+    const y = toward((e.clientY - rect.top) / rect.height);
+    windowRef.current.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
+  };
+  const release = () => {
+    if (windowRef.current) windowRef.current.style.translate = "0px 0px";
+  };
 
   return (
     <div
-      ref={rootRef}
       aria-hidden
+      onPointerMove={pull}
+      onPointerLeave={release}
       className="relative w-full"
       style={{
         animation: "windowFadeIn 0.7s 0.42s ease both",
@@ -117,7 +106,7 @@ const HeroWindow = () => {
 };
 
 // The seam runs corner to corner as a loose S. All sizes are in viewBox units, roughly pixels.
-const SEAM_CURVE = 16; // how far the S swings either side of the diagonal
+const SEAM_CURVE = 34; // how far the S swings either side of the diagonal
 const SEAM_LEAN = 12; // how far it bends towards the mouse
 const SEAM_REACH = 0.3; // how much of its length bends along, 0 to 1
 const SEAM_BLUR = 9; // how softly the two sides melt together
@@ -125,7 +114,7 @@ const SEAM_BLUR = 9; // how softly the two sides melt together
 const DIAGONAL = Math.hypot(W, H);
 
 // `at` is where along the seam it bends (0 top right, 1 bottom left), `lean` is how far towards the code
-const seamLine = (at = 0.5, lean = 0) => {
+const sitePath = (at = 0.5, lean = 0) => {
   const points: string[] = [];
   // Runs a little past both corners so the soft edge never shows its ends
   for (let i = -4; i <= 36; i++) {
@@ -135,13 +124,11 @@ const seamLine = (at = 0.5, lean = 0) => {
     const y = H * t + (offset * W) / DIAGONAL;
     points.push(`${x.toFixed(2)} ${y.toFixed(2)}`);
   }
-  return `M${points.join("L")}`;
+  return `M${points.join("L")}L${-W / 8} ${-H / 8}Z`;
 };
-const sitePath = (at?: number, lean?: number) => `${seamLine(at, lean)}L${-W / 8} ${-H / 8}Z`;
 
 const SplitView = () => {
   const siteRef = useRef<SVGPathElement>(null);
-  const seamRef = useRef<SVGPathElement>(null);
   const frameRef = useRef(0);
   const bendRef = useRef({ at: 0.5, lean: 0, speed: 0, time: 0 });
   const targetRef = useRef({ at: 0.5, lean: 0 });
@@ -169,7 +156,6 @@ const SplitView = () => {
     }
 
     siteRef.current?.setAttribute("d", sitePath(bend.at, bend.lean));
-    seamRef.current?.setAttribute("d", seamLine(bend.at, bend.lean));
   };
 
   const wake = () => {
@@ -196,23 +182,6 @@ const SplitView = () => {
     <>
       <BinaryCanvas />
       <WebMockup siteRef={siteRef} />
-
-      <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox={`0 0 ${W} ${H}`}>
-        <defs>
-          <filter id="hero-window-glow" filterUnits="userSpaceOnUse" x={-W} y={-H} width={W * 3} height={H * 3}>
-            <feGaussianBlur stdDeviation="5" />
-          </filter>
-        </defs>
-        <path
-          ref={seamRef}
-          d={seamLine()}
-          fill="none"
-          stroke="var(--brand)"
-          strokeWidth="5"
-          opacity="0.45"
-          filter="url(#hero-window-glow)"
-        />
-      </svg>
 
       <div className="absolute inset-0" onPointerMove={handleMove} onPointerLeave={handleLeave} />
     </>
