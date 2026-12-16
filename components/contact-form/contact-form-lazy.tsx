@@ -27,26 +27,26 @@ const FormSkeleton = () => (
   >
     <div className="flex flex-col gap-5" aria-hidden>
       <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
-        <SkelGroup label="First Name">
+        <SkelGroup label="First name">
           <input className={inputClass} disabled />
         </SkelGroup>
-        <SkelGroup label="Last Name">
+        <SkelGroup label="Last name">
           <input className={inputClass} disabled />
         </SkelGroup>
       </div>
       <SkelGroup label="Email">
         <input className={inputClass} disabled />
       </SkelGroup>
-      <SkelGroup label="Service Needed">
+      <SkelGroup label="Service needed">
         <div className="relative">
           <input className={cn(inputClass, "pr-10")} disabled />
           <ChevronDownIcon className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
         </div>
       </SkelGroup>
-      <SkelGroup label="Project Details">
+      <SkelGroup label="Project details">
         <textarea className={cn(inputClass, "min-h-[120px] resize-y")} disabled />
       </SkelGroup>
-      <button disabled className="w-full rounded-lg border-none px-8 py-4 text-[0.9rem] tracking-[0.03em]">
+      <button disabled className="w-full rounded-lg border-none px-8 py-4 text-[0.9rem]">
         <span className="flex flex-row items-center justify-center gap-2">
           Send Message
           <SendHorizonalIcon className="w-4" />

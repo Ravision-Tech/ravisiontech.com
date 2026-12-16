@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import ScrollLink from "./scroll-link";
 
 const variants = {
-  primary: "bg-primary font-bold tracking-[0.02em] text-primary-foreground hover:scale-105 hover:opacity-85",
+  primary: "bg-primary font-bold text-primary-foreground hover:bg-brand-light",
   secondary: "border border-border-bolder font-semibold text-muted-foreground hover:border-primary hover:text-primary",
 };
 
@@ -21,7 +21,9 @@ type ButtonProps = AsButton | AsLink;
 
 const Button = ({ variant = "primary", className, children, ...props }: ButtonProps) => {
   const classes = cn(
-    "rounded-lg px-8 py-[0.9rem] text-[0.88rem] transition-all duration-200 cursor-pointer select-none",
+    "inline-flex items-center justify-center gap-2 rounded-lg px-8 py-[0.9rem] text-[0.88rem] cursor-pointer select-none",
+    "transition-[background-color,border-color,color,opacity,transform] duration-200 active:scale-[0.98]",
+    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
     variants[variant],
     className
   );

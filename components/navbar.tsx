@@ -42,7 +42,7 @@ export const Navbar = () => {
         <Link
           href="/"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="flex items-center gap-[10px] text-[1rem] font-black tracking-[0.08em] text-foreground no-underline"
+          className="flex items-center gap-2.5"
         >
           <MouseTrackedLogo />
           <Image
@@ -69,17 +69,17 @@ export const Navbar = () => {
         <div className="flex list-none items-center gap-8">
           <ScrollLink
             href="/#services"
-            className="hidden text-[0.82rem] font-medium tracking-[0.02em] text-muted-foreground transition-colors duration-200 hover:text-foreground md:block"
+            className="hidden text-[0.82rem] font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground md:block"
           >
-            See Services
+            Services
           </ScrollLink>
           {/* <ScrollLink
             href="/#contact"
-            className="hidden text-[0.82rem] font-medium tracking-[0.02em] text-muted-foreground transition-colors duration-200 hover:text-foreground md:block"
+            className="hidden text-[0.82rem] font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground md:block"
           >
             Contact
           </ScrollLink> */}
-          <Button href="/#contact" className="hidden rounded-[6px] px-5 py-2 text-[0.78rem] tracking-[0.04em] md:flex">
+          <Button href="/#contact" className="hidden rounded-[6px] px-5 py-2 text-[0.8rem] md:flex">
             Get in Touch
           </Button>
           {/* <ThemeToggle /> */}
@@ -130,21 +130,21 @@ export const Navbar = () => {
             <ScrollLink
               href="/#services"
               onClick={() => setMobileOpen(false)}
-              className="flex w-full items-center justify-center text-[1.2rem] font-medium tracking-[0.02em] text-muted-foreground transition-colors duration-200 hover:text-foreground"
+              className="flex w-full items-center justify-center text-[1.2rem] font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground"
             >
-              See Services
+              Services
             </ScrollLink>
             {/* <ScrollLink
               href="/#contact"
               onClick={() => setMobileOpen(false)}
-              className="flex w-full items-center justify-center text-[1.2rem] font-medium tracking-[0.02em] text-muted-foreground transition-colors duration-200 hover:text-foreground"
+              className="flex w-full items-center justify-center text-[1.2rem] font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground"
             >
               Contact
             </ScrollLink> */}
             <Button
               href="/#contact"
               onClick={() => setMobileOpen(false)}
-              className="flex w-full flex-row items-center justify-center rounded-[6px] px-5 py-2.5 text-[1.2rem] tracking-[0.04em] hover:scale-100"
+              className="flex w-full flex-row items-center justify-center rounded-[6px] px-5 py-2.5 text-[1.2rem]"
             >
               Get in Touch
             </Button>

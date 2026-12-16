@@ -46,9 +46,7 @@ export const TableOfContents = () => {
 
   return (
     <nav className="flex flex-col gap-0.5">
-      <p className="mb-4 font-mono text-[0.62rem] font-bold tracking-[0.22em] text-muted-foreground uppercase">
-        On this page
-      </p>
+      <p className="mb-4 font-mono text-[0.75rem] font-semibold text-muted-foreground">On this page</p>
       {sections.map(({ id, num, label }) => {
         const isActive = active === id;
         return (

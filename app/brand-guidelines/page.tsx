@@ -13,9 +13,7 @@ const BrandGuidelinesPage = () => {
       <div className="mx-auto max-w-[1200px] px-12 pb-24 max-md:px-6">
         <section className="pt-36 pb-20">
           <div className="flex flex-col gap-5">
-            <span className="font-mono text-[0.7rem] font-bold tracking-[0.28em] text-primary uppercase">
-              Ravision Tech
-            </span>
+            <span className="font-mono text-[0.85rem] font-semibold text-primary">Ravision Tech</span>
             <h1 className="text-[clamp(3rem,7vw,5.5rem)] leading-[0.95] font-black tracking-[-0.04em] text-foreground">
               Brand Guidelines
             </h1>
@@ -239,9 +237,7 @@ const BrandGuidelinesPage = () => {
                   },
                 ].map(({ title, items, accent, labelColor }) => (
                   <div key={title} className={cn("rounded-xl border p-6", accent)}>
-                    <p className={cn("mb-4 font-mono text-[0.7rem] font-bold tracking-[0.18em] uppercase", labelColor)}>
-                      {title}
-                    </p>
+                    <p className={cn("mb-4 font-mono text-[0.8rem] font-semibold", labelColor)}>{title}</p>
                     <ul className="flex flex-col gap-3">
                       {items.map((item) => (
                         <li key={item} className="flex gap-2.5 text-[0.82rem] leading-[1.65] text-muted-foreground">

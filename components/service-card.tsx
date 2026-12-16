@@ -23,7 +23,7 @@ const ServiceCard = ({ service, num, className }: ServiceCardProps) => {
         <ServiceIconComponent className="h-44 w-44 [mask-image:linear-gradient(to_top_right,rgba(0,0,0,0.25)_0%,black_65%)] stroke-2 text-primary opacity-[0.35] transition-opacity duration-[250ms] group-hover:opacity-[0.48] dark:opacity-[0.18] dark:group-hover:opacity-[0.28]" />
       </div>
 
-      <div className="font-mono-brand mb-6 text-[0.65rem] tracking-[0.1em] text-dim transition-colors duration-[250ms] select-none group-hover:text-muted-foreground">
+      <div className="font-mono-brand mb-6 text-[0.75rem] text-dim transition-colors duration-[250ms] select-none group-hover:text-muted-foreground">
         {num.toString().padStart(2, "0")} / {SERVICES.length.toString().padStart(2, "0")}
       </div>
       <h3 className="mb-3 text-[1.15rem] font-bold tracking-[-0.01em] text-foreground">{service.name}</h3>
@@ -32,7 +32,7 @@ const ServiceCard = ({ service, num, className }: ServiceCardProps) => {
         {service.tags.map((tag) => (
           <span
             key={tag}
-            className="font-mono-brand rounded border border-border px-[0.6rem] py-[0.28rem] text-[0.62rem] tracking-[0.07em] text-dim uppercase transition-colors duration-[250ms] group-hover:border-dim group-hover:text-muted-foreground"
+            className="font-mono-brand rounded border border-border px-2 py-1 text-[0.72rem] text-dim transition-colors duration-[250ms] group-hover:border-dim group-hover:text-muted-foreground"
           >
             {tag}
           </span>

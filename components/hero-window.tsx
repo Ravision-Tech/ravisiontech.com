@@ -15,6 +15,7 @@ const HeroWindow = () => {
 
   return (
     <div
+      aria-hidden
       className="relative w-full"
       style={{
         animation: "windowFadeIn 0.7s 0.42s ease both",
@@ -158,119 +159,91 @@ const BinaryCanvas = () => {
   return <canvas ref={canvasRef} width={W} height={H} className="absolute inset-0 h-full w-full" />;
 };
 
-const Skeleton = ({ w, h = 5, r = 3, o = 1 }: { w: number | string; h?: number; r?: number; o?: number }) => {
-  return (
-    <div
-      style={{ width: w, height: h, borderRadius: r, background: "var(--border-strong)", opacity: o, flexShrink: 0 }}
-    />
-  );
-};
+/*
+ * The site half of the window: a calm skeleton page. Text is shown as word-sized blocks with a
+ * ragged edge, and the pictures are small landscapes in the brand blues instead of grey boxes.
+ */
+
+// [x, y, width] of every word, so lines break and space out like real copy
+const HEADLINE_WORDS = [
+  [22, 66, 46],
+  [75, 66, 74],
+  [22, 88, 88],
+  [117, 88, 62],
+  [22, 110, 104],
+];
+const BODY_WORDS = [
+  [22, 142, 30],
+  [56, 142, 46],
+  [106, 142, 22],
+  [132, 142, 42],
+  [22, 151, 44],
+  [70, 151, 18],
+  [92, 151, 52],
+  [148, 151, 32],
+  [22, 160, 26],
+  [52, 160, 58],
+];
 
 const WebMockup = () => {
   return (
-    <div className="absolute inset-0 overflow-hidden select-none" style={{ background: "var(--surface-page)" }}>
-      <div
-        className="flex items-center justify-between px-4 py-2.5"
-        style={{ borderBottom: "1px solid var(--border-subtle)" }}
-      >
-        <div className="flex items-center gap-1.5">
-          <div
-            style={{
-              width: 14,
-              height: 14,
-              borderRadius: 3,
-              background: "var(--border-subtle)",
-              border: "1px solid var(--border-strong)",
-            }}
-          />
-          <Skeleton w={30} h={4} />
-        </div>
-        <div className="flex items-center gap-3">
-          <Skeleton w={18} h={3.5} o={0.5} />
-          <Skeleton w={22} h={3.5} o={0.5} />
-          <Skeleton w={16} h={3.5} o={0.5} />
-        </div>
-        <Skeleton w={36} h={14} r={4} o={0.6} />
-      </div>
+    <svg
+      className="absolute inset-0 h-full w-full"
+      viewBox={`0 0 ${W} ${H}`}
+      style={{ background: "var(--surface-page)" }}
+    >
+      <defs>
+        <clipPath id="hero-window-picture">
+          <rect x="210" y="52" width="268" height="190" rx="8" />
+        </clipPath>
+        <clipPath id="hero-window-card">
+          <rect x="22" y="240" width="96" height="66" rx="6" />
+        </clipPath>
+      </defs>
 
-      <div style={{ padding: "18px 16px 14px" }}>
-        <div
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 4,
-            background: "var(--surface-elevated)",
-            borderRadius: 20,
-            padding: "2px 7px",
-            marginBottom: 10,
-          }}
-        >
-          <div style={{ width: 4, height: 4, borderRadius: "50%", background: "var(--brand)", opacity: 0.5 }} />
-          <Skeleton w={38} h={3} r={2} o={0.4} />
-        </div>
-        <Skeleton w="82%" h={12} r={3} />
-        <div style={{ height: 4 }} />
-        <Skeleton w="68%" h={12} r={3} />
-        <div style={{ height: 4 }} />
-        <Skeleton w="48%" h={12} r={3} o={0.4} />
-        <div style={{ height: 10 }} />
-        <Skeleton w="90%" h={3.5} o={0.25} />
-        <div style={{ height: 3 }} />
-        <Skeleton w="72%" h={3.5} o={0.25} />
-        <div className="mt-4 flex gap-2">
-          <Skeleton w={56} h={18} r={5} />
-          <Skeleton w={44} h={18} r={5} o={0.35} />
-        </div>
-      </div>
+      {/* Navigation */}
+      <circle cx="29" cy="20" r="7" fill="var(--brand)" />
+      <rect x="42" y="17" width="46" height="6" rx="2" fill="var(--foreground)" />
+      <g fill="var(--text-muted)">
+        <rect x="270" y="18" width="24" height="4" rx="1.5" />
+        <rect x="306" y="18" width="30" height="4" rx="1.5" />
+        <rect x="348" y="18" width="22" height="4" rx="1.5" />
+      </g>
+      <rect x="404" y="11" width="48" height="18" rx="5" fill="none" stroke="var(--border-bolder)" />
+      <rect x="416" y="18" width="24" height="4" rx="1.5" fill="var(--foreground)" />
+      <path d={`M0 38.5H${W}`} stroke="var(--border-subtle)" />
 
-      <div style={{ height: 1, background: "var(--surface-elevated)", margin: "0 16px" }} />
-
-      <div className="grid grid-cols-2 gap-2 px-4 pt-3">
-        {[0, 1, 2, 3].map((i) => (
-          <div
-            key={i}
-            style={{
-              background: "var(--surface-card)",
-              borderRadius: 6,
-              border: "1px solid var(--border-subtle)",
-              padding: "8px",
-            }}
-          >
-            <div
-              style={{
-                width: 10,
-                height: 10,
-                borderRadius: 3,
-                position: "relative",
-                marginBottom: 5,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <div
-                style={{ position: "absolute", inset: 0, borderRadius: 3, background: "var(--brand)", opacity: 0.15 }}
-              />
-              <div
-                style={{
-                  width: 5,
-                  height: 5,
-                  borderRadius: 2,
-                  background: "var(--brand)",
-                  opacity: 0.5,
-                  position: "relative",
-                }}
-              />
-            </div>
-            <Skeleton w={[28, 36, 24, 32][i]} h={4.5} r={2} />
-            <div style={{ height: 4 }} />
-            <Skeleton w="90%" h={3} o={0.3} />
-            <div style={{ height: 2 }} />
-            <Skeleton w="65%" h={3} o={0.3} />
-          </div>
+      {/* Copy */}
+      <g fill="var(--foreground)">
+        {HEADLINE_WORDS.map(([x, y, width]) => (
+          <rect key={`${x}-${y}`} x={x} y={y} width={width} height="14" rx="3" />
         ))}
-      </div>
-    </div>
+      </g>
+      <g fill="var(--text-muted)" opacity="0.7">
+        {BODY_WORDS.map(([x, y, width]) => (
+          <rect key={`${x}-${y}`} x={x} y={y} width={width} height="4" rx="1.5" />
+        ))}
+      </g>
+      <rect x="22" y="180" width="72" height="22" rx="6" fill="var(--brand)" />
+      <rect x="38" y="189" width="40" height="4" rx="1.5" fill="#0a0a0a" />
+
+      {/* Hero picture: a sun over one hill */}
+      <g clipPath="url(#hero-window-picture)">
+        <rect x="210" y="52" width="268" height="190" fill="#28335d" />
+        <circle cx="300" cy="102" r="20" fill="var(--brand-light)" />
+        <path d="M210 172C236 142 266 146 310 184V242H210z" fill="var(--brand)" />
+      </g>
+
+      {/* Cards running off the page */}
+      <g clipPath="url(#hero-window-card)">
+        <rect x="22" y="240" width="96" height="66" fill="#23525e" />
+        <circle cx="92" cy="258" r="8" fill="var(--brand-light)" />
+        <path d="M22 290C44 262 60 264 78 282S104 292 118 280V306H22z" fill="var(--brand)" />
+      </g>
+      <rect x="128" y="240" width="96" height="66" rx="6" fill="#28335d" />
+      <rect x="22" y="316" width="40" height="6" rx="2" fill="var(--foreground)" />
+      <rect x="22" y="328" width="52" height="4" rx="1.5" fill="var(--text-muted)" opacity="0.7" />
+    </svg>
   );
 };
 

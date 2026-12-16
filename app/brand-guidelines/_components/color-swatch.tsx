@@ -16,7 +16,7 @@ export const ColorSwatch = ({ name, hex }: { name: string; hex: string; textClas
     <div className="overflow-hidden rounded-xl border border-border-muted bg-surface-card">
       <div className="h-28 w-full" style={{ backgroundColor: hex }} />
       <div className="flex flex-col gap-1 p-4">
-        <span className="text-[0.82rem] font-semibold tracking-[0.02em] text-foreground">{name}</span>
+        <span className="text-[0.82rem] font-semibold text-foreground">{name}</span>
         <div className="flex items-center justify-between gap-2">
           <span className="font-mono text-[0.78rem] tracking-wider text-muted-foreground">{hex}</span>
           <Button

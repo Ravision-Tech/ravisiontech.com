@@ -9,7 +9,7 @@ import FooterIconLink from "./footer-icon-link";
 const Footer = () => {
   return (
     <footer className="relative z-[1] flex items-center justify-between border-t border-border px-12 py-7 max-md:flex-col max-md:gap-4 max-md:px-6 max-md:py-6">
-      <span className="font-mono-brand text-[0.65rem] tracking-[0.05em] text-dim max-md:order-4">
+      <span className="font-mono-brand text-[0.75rem] text-dim max-md:order-4">
         © 2026 Ravision Tech LLC — All rights reserved
       </span>
 
@@ -17,19 +17,19 @@ const Footer = () => {
         <div className="flex items-center gap-8 max-md:order-3 max-md:flex-col max-md:gap-4">
           {/* <Link
             href="/terms-and-conditions"
-            className="font-mono-brand text-[0.65rem] tracking-[0.05em] text-dim transition-colors duration-200 hover:text-primary"
+            className="font-mono-brand text-[0.75rem] text-dim transition-colors duration-200 hover:text-primary"
           >
             Terms
           </Link> */}
           {/* <Link
             href="/privacy-policy"
-            className="font-mono-brand text-[0.65rem] tracking-[0.05em] text-dim transition-colors duration-200 hover:text-primary"
+            className="font-mono-brand text-[0.75rem] text-dim transition-colors duration-200 hover:text-primary"
           >
             Privacy
           </Link> */}
           <Link
             href="/brand-guidelines"
-            className="font-mono-brand text-[0.65rem] tracking-[0.05em] text-dim transition-colors duration-200 hover:text-primary"
+            className="font-mono-brand text-[0.75rem] text-dim transition-colors duration-200 hover:text-primary"
           >
             Brand Guidelines
           </Link>

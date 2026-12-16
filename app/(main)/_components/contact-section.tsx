@@ -2,7 +2,6 @@ import Link from "next/link";
 import { MailIcon, MapPinIcon } from "lucide-react";
 
 import ContactForm from "@/components/contact-form/contact-form-lazy";
-import SectionLabel from "@/components/section-label";
 import { Branding } from "@/lib/branding";
 
 const ContactSection = () => {
@@ -10,7 +9,6 @@ const ContactSection = () => {
     <section id="contact" className="relative z-[1] border-t border-border bg-card">
       <div className="mx-auto grid max-w-[1200px] grid-cols-2 items-start gap-24 px-12 py-28 max-md:grid-cols-1 max-md:gap-12 max-md:px-6 max-md:py-20">
         <div>
-          <SectionLabel label="Get in Touch" />
           <h2 className="mb-6 text-[clamp(2.5rem,4.5vw,4rem)] leading-[1.04] font-extrabold tracking-[-0.035em]">
             Your vision.
             <br />

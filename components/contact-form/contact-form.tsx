@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronDownIcon, Loader2Icon, SendHorizonalIcon, SparklesIcon } from "lucide-react";
+import { CheckIcon, ChevronDownIcon, Loader2Icon, SendHorizonalIcon } from "lucide-react";
 import ReCAPTCHA from "react-google-recaptcha";
 import { GoogleReCaptchaProvider, useGoogleReCaptcha } from "react-google-recaptcha-v3";
 
@@ -97,13 +97,13 @@ const ContactFormInner = () => {
       <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
         <div className="flex flex-col gap-[0.45rem]">
           <label htmlFor="firstName" className={labelClass}>
-            First Name
+            First name
           </label>
           <input id="firstName" className={inputClass} type="text" name="firstName" placeholder="John" required />
         </div>
         <div className="flex flex-col gap-[0.45rem]">
           <label htmlFor="lastName" className={labelClass}>
-            Last Name
+            Last name
           </label>
           <input id="lastName" className={inputClass} type="text" name="lastName" placeholder="Smith" />
         </div>
@@ -118,7 +118,7 @@ const ContactFormInner = () => {
 
       <div className="flex flex-col gap-[0.45rem]">
         <label htmlFor="service" className={labelClass}>
-          Service Needed
+          Service needed
         </label>
         <div className="relative">
           <select
@@ -146,7 +146,7 @@ const ContactFormInner = () => {
 
       <div className="flex flex-col gap-[0.45rem]">
         <label htmlFor="details" className={labelClass}>
-          Project Details
+          Project details
         </label>
         <textarea
           id="details"
@@ -170,16 +170,16 @@ const ContactFormInner = () => {
         type="submit"
         disabled={sent || loading}
         className={cn(
-          "w-full border-none py-4 text-[0.9rem] tracking-[0.03em] max-md:hover:scale-100",
+          "w-full border-none py-4 text-[0.9rem]",
           sent
-            ? "cursor-not-allowed bg-brand-success text-foreground opacity-100 hover:translate-y-0 hover:opacity-100"
-            : "disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
+            ? "cursor-not-allowed bg-brand-success text-foreground opacity-100 hover:bg-brand-success active:scale-100"
+            : "disabled:cursor-not-allowed disabled:opacity-60"
         )}
       >
         {sent ? (
           <span className="flex flex-row items-center justify-center gap-2">
-            Message Sent!
-            <SparklesIcon className="w-4" />
+            Message sent
+            <CheckIcon className="w-4" />
           </span>
         ) : loading ? (
           <span className="flex flex-row items-center justify-center gap-2">

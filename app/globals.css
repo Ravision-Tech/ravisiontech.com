@@ -253,20 +253,8 @@ html {
   .font-mono-brand {
     font-family: var(--font-jetbrains-mono), monospace;
   }
-  .animate-ticker {
-    animation: ticker 28s linear infinite;
-  }
   .animate-fade-up {
     animation: fadeUp 0.7s ease both;
-  }
-}
-
-@keyframes ticker {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
   }
 }
 
