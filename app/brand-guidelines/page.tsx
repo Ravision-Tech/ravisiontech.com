@@ -74,7 +74,7 @@ const BrandGuidelinesPage = () => {
   return (
     <div className="relative z-[1]">
       <section className="mx-auto max-w-[1200px] px-12 pt-44 pb-28 max-md:px-6 max-md:pt-32 max-md:pb-20">
-        <h1 className="text-[clamp(3rem,9vw,7.5rem)] leading-[1.02] font-black tracking-[-0.045em]">
+        <h1 className="text-[clamp(3rem,9vw,7.5rem)] leading-[1.02] font-black tracking-[-0.015em] max-md:tracking-normal">
           Look, but
           <br />
           don&apos;t <StretchyWord>stretch.</StretchyWord>

@@ -2,6 +2,7 @@ import { statSync } from "node:fs";
 import { join } from "node:path";
 import { DownloadIcon } from "lucide-react";
 
+import CornerBrackets from "@/components/corner-brackets";
 import type { BrandAsset } from "@/lib/branding";
 
 const formatSize = (file: string) => {
@@ -20,11 +21,12 @@ const DownloadLinks = ({ asset, label }: { asset: BrandAsset; label: string }) =
             href={asset[format]}
             download
             aria-label={`Download ${asset.alt} as ${format.toUpperCase()}`}
-            className="group flex items-center gap-1.5 py-1 text-foreground transition-colors duration-300 hover:text-primary"
+            className="group relative flex items-center gap-1.5 py-1 text-foreground outline-none"
           >
-            <DownloadIcon className="h-3.5 w-3.5 text-dim transition-[color,rotate,scale] duration-300 group-hover:scale-110 group-hover:rotate-6 group-hover:text-primary" />
+            <DownloadIcon className="h-3.5 w-3.5 text-dim transition-colors duration-300 group-hover:text-primary group-focus-visible:text-primary" />
             {format.toUpperCase()}
             <span className="text-dim">{formatSize(asset[format])}</span>
+            <CornerBrackets />
           </a>
         ))}
       </span>
