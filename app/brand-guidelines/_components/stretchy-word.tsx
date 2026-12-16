@@ -85,12 +85,13 @@ const StretchyWord = ({ children }: { children: string }) => {
         {HANDLES.map((handle) => (
           <span
             key={handle.className}
+            onMouseDown={(e) => e.preventDefault()}
             onPointerDown={(e) => grab(e, handle)}
             onPointerMove={(e) => pull(e, handle)}
             onPointerUp={release}
             onPointerCancel={release}
             className={cn(
-              "absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 touch-none border-2 border-primary bg-background before:absolute before:-inset-3 max-md:h-2.5 max-md:w-2.5",
+              "absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 touch-none border-2 border-primary bg-background select-none before:absolute before:-inset-3 max-md:h-2.5 max-md:w-2.5",
               handle.className
             )}
           />
