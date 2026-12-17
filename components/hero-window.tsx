@@ -11,6 +11,7 @@ const H = 390;
 const CANVAS_BG = "#090c0c";
 const CANVAS_FADE = "rgba(9, 12, 12, 0.15)";
 const CANVAS_TEXT = "#a0dde6";
+const RAIN_STEP_MS = 50;
 
 const HeroWindow = () => {
   const [hovered, setHovered] = useState(false);
@@ -163,7 +164,6 @@ const BinaryCanvas = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const frameRef = useRef<number | undefined>(undefined);
   const dropsRef = useRef<number[]>([]);
-  const tickRef = useRef(0);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -212,9 +212,11 @@ const BinaryCanvas = () => {
       fall();
     }
 
-    const draw = () => {
-      tickRef.current++;
-      if (tickRef.current % 6 === 0) {
+    let lastStep = 0;
+    const draw = (now: number) => {
+      const elapsed = now - lastStep;
+      if (elapsed >= RAIN_STEP_MS) {
+        lastStep = now - (elapsed % RAIN_STEP_MS);
         paint();
         fall();
       }

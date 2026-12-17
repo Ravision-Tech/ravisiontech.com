@@ -6,7 +6,7 @@ import Image from "next/image";
 import { lookToward } from "@/lib/helpers/look-toward";
 import { cn } from "@/lib/utils";
 
-const SMOOTHING = 0.06;
+const SPEED = 7.5;
 
 interface MouseTrackedLogoProps {
   className?: string;
@@ -20,12 +20,15 @@ const MouseTrackedLogo = ({ className }: MouseTrackedLogoProps) => {
     const target = { x: 0, y: 0 };
     const current = { x: 0, y: 0 };
     let frame = 0;
+    let last = 0;
 
-    const step = () => {
+    const step = (now: number) => {
+      const progress = 1 - Math.exp((-SPEED * Math.min(Math.max(now - last, 0), 50)) / 1000);
+      last = now;
       const dx = target.x - current.x;
       const dy = target.y - current.y;
-      current.x += dx * SMOOTHING;
-      current.y += dy * SMOOTHING;
+      current.x += dx * progress;
+      current.y += dy * progress;
       if (eyeRef.current) eyeRef.current.style.transform = `translate(${current.x}px, ${current.y}px)`;
       frame = Math.hypot(dx, dy) > 0.01 ? requestAnimationFrame(step) : 0;
     };
@@ -34,7 +37,9 @@ const MouseTrackedLogo = ({ className }: MouseTrackedLogoProps) => {
       const container = containerRef.current;
       if (!container?.offsetWidth) return;
       Object.assign(target, lookToward(container.getBoundingClientRect(), e.clientX, e.clientY));
-      if (!frame) frame = requestAnimationFrame(step);
+      if (frame) return;
+      last = performance.now();
+      frame = requestAnimationFrame(step);
     };
 
     window.addEventListener("pointermove", look, { passive: true });

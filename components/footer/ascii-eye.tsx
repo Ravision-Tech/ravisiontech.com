@@ -135,8 +135,9 @@ const AsciiEye = ({ className }: { className?: string }) => {
 
     const loop = (time: number) => {
       frame = requestAnimationFrame(loop);
-      if (pressed || selected || time - lastDraw < FRAME_MS) return;
-      lastDraw = time;
+      const elapsed = time - lastDraw;
+      if (pressed || selected || elapsed < FRAME_MS) return;
+      lastDraw = time - (elapsed % FRAME_MS);
       current.x += (target.x - current.x) * SMOOTHING;
       current.y += (target.y - current.y) * SMOOTHING;
       draw({ time, ...current });
