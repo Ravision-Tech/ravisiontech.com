@@ -248,6 +248,13 @@ html {
   scroll-behavior: smooth;
 }
 
+/* The size of the lens on buttons. Registered so it can have a transition of its own. */
+@property --lens-r {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 /* Brand utilities */
 @layer utilities {
   .font-mono-brand {

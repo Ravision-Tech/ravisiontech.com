@@ -137,7 +137,7 @@ const SitePreview = ({ draft, focusedField, live }: SitePreviewProps) => {
       <div
         className={cn(
           "[translate:var(--pull-x,0px)_var(--pull-y,0px)] rounded-[10px] border border-border-strong bg-surface-window",
-          "[transition:translate_600ms_cubic-bezier(0.22,1,0.36,1),rotate_600ms_cubic-bezier(0.34,1.56,0.64,1),box-shadow_600ms_ease]",
+          "[transition:rotate_600ms_cubic-bezier(0.34,1.56,0.64,1),box-shadow_600ms_ease]",
           live
             ? "rotate-0 shadow-[0_32px_72px_var(--window-shadow),0_0_0_1px_var(--brand),0_0_70px_var(--brand-glow-lg)]"
             : "-rotate-2 shadow-[0_24px_56px_var(--window-shadow)]"

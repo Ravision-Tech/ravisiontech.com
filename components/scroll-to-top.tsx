@@ -93,7 +93,7 @@ const ScrollToTop = () => {
             <Iris className="text-border-strong" />
             <Iris className="[mask-image:conic-gradient(from_-3deg,#000_var(--read),transparent_calc(var(--read)+12deg))] text-primary" />
           </span>
-          <span className="relative flex h-[26px] w-[26px] translate-x-(--pull-x,0px) translate-y-(--pull-y,0px) items-center justify-center overflow-hidden rounded-full bg-[#0a0a0a] text-brand-light transition-[translate,scale] duration-300 ease-out group-hover:scale-[1.18] motion-reduce:transition-none">
+          <span className="relative flex h-[26px] w-[26px] translate-x-(--pull-x,0px) translate-y-(--pull-y,0px) items-center justify-center overflow-hidden rounded-full bg-[#0a0a0a] text-brand-light transition-[scale] duration-300 ease-out group-hover:scale-[1.18] motion-reduce:transition-none">
             {/* On hover one arrow leaves through the top while the other follows from below */}
             <span className="flex h-[26px] flex-col transition-[translate] duration-300 ease-out group-hover:-translate-y-full motion-reduce:transition-none">
               {[0, 1].map((i) => (

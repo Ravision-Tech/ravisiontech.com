@@ -14,7 +14,7 @@ const ROWS = [
 const EyeChart = ({ className }: { className?: string }) => {
   return (
     <Pull distance={6} aria-hidden className={className}>
-      <div className="[translate:var(--pull-x,0px)_var(--pull-y,0px)] -rotate-2 rounded-2xl border border-border-strong bg-card p-6 pb-7 shadow-[0_24px_56px_var(--window-shadow)] transition-[translate] duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)]">
+      <div className="[translate:var(--pull-x,0px)_var(--pull-y,0px)] -rotate-2 rounded-2xl border border-border-strong bg-card p-6 pb-7 shadow-[0_24px_56px_var(--window-shadow)]">
         <div className="group/chart @container select-none">
           {ROWS.map(({ text, vision, size }, i) => (
             <div

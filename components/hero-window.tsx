@@ -37,6 +37,8 @@ const HeroWindow = () => {
       <div
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
+        // Stops the pull values here. Passing them on makes Safari redraw everything inside on every frame.
+        className="*:[--drift-x:initial] *:[--drift-y:initial] *:[--pull-x:initial] *:[--pull-y:initial]"
         style={{
           width: "100%",
           borderRadius: 10,
@@ -47,8 +49,7 @@ const HeroWindow = () => {
             : "0 32px 72px var(--window-shadow), 0 0 0 1px var(--border-subtle)",
           translate: "var(--pull-x, 0px) var(--pull-y, 0px)",
           transform: hovered ? "rotate(2deg) scale(1.02)" : "rotate(3deg)",
-          transition:
-            "transform 0.45s cubic-bezier(0.34,1.56,0.64,1), translate 0.6s cubic-bezier(0.22,1,0.36,1), box-shadow 0.4s ease",
+          transition: "transform 0.45s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.4s ease",
           cursor: "default",
         }}
       >
@@ -69,17 +70,27 @@ const HeroWindow = () => {
 const SEAM_CURVE = 34;
 const SEAM_LEAN = 12;
 const SEAM_REACH = 0.3; // fraction of the seam that bends
-const SEAM_BLUR = 9;
+const SEAM_SOFTNESS = 40;
+const SEAM_STEPS = 24;
+
+// The website's shape drawn over and over, each time a little smaller and brighter, so its edge fades out. A blur filter
+// looks the same but makes Safari drop frames.
+const SEAM_FADE = Array.from({ length: SEAM_STEPS + 1 }, (_, i) => {
+  const t = i / SEAM_STEPS;
+  return { strokeWidth: (1 - t) * SEAM_SOFTNESS * 2, shade: Math.round(t * t * (3 - 2 * t) * 255) };
+}).slice(1);
 
 const DIAGONAL = Math.hypot(W, H);
 
 // `at`: where the seam bends, 0 (top right) to 1 (bottom left). `lean`: how far, positive towards the code.
 const sitePath = (at = 0.5, lean = 0) => {
   const points: string[] = [];
-  // Extends past both corners so the blur doesn't fade the ends
+  // Extends past both corners so the ends don't show
   for (let i = -4; i <= 36; i++) {
     const t = i / 32;
-    const offset = SEAM_CURVE * Math.sin(t * Math.PI * 2) + lean * Math.exp(-(((t - at) / SEAM_REACH) ** 2));
+    const bend = SEAM_CURVE * Math.sin(t * Math.PI * 2) + lean * Math.exp(-(((t - at) / SEAM_REACH) ** 2));
+    // The fade only grows outwards, so this centers it on the seam
+    const offset = bend - SEAM_SOFTNESS / 2;
     const x = W * (1 - t) + (offset * H) / DIAGONAL;
     const y = H * t + (offset * W) / DIAGONAL;
     points.push(`${x.toFixed(2)} ${y.toFixed(2)}`);
@@ -251,11 +262,17 @@ const WebMockup = ({ siteRef }: { siteRef: React.Ref<SVGPathElement> }) => {
   return (
     <svg className="absolute inset-0 h-full w-full" viewBox={`0 0 ${W} ${H}`}>
       <defs>
-        <filter id="hero-window-melt" filterUnits="userSpaceOnUse" x={-W} y={-H} width={W * 3} height={H * 3}>
-          <feGaussianBlur stdDeviation={SEAM_BLUR} />
-        </filter>
+        <path id="hero-window-site" ref={siteRef} d={sitePath()} />
         <mask id="hero-window-split" maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
-          <path ref={siteRef} d={sitePath()} fill="#fff" filter="url(#hero-window-melt)" />
+          {SEAM_FADE.map(({ strokeWidth, shade }) => (
+            <use
+              key={shade}
+              href="#hero-window-site"
+              fill={`rgb(${shade} ${shade} ${shade})`}
+              stroke={`rgb(${shade} ${shade} ${shade})`}
+              strokeWidth={strokeWidth}
+            />
+          ))}
         </mask>
         <clipPath id="hero-window-picture">
           <rect x="210" y="52" width="268" height="172" rx="8" />

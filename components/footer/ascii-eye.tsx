@@ -16,8 +16,11 @@ const BLINK_MS = 320;
 
 const ART_W = 343;
 const ART_H = 254;
-// Drawn in this order: the pupil moves, and the eyelids cover its edges
-const LAYERS = ["back-of-eye", "eye", "eyelid"].map((name) => `/branding/logo-icon-split/${name}.svg`);
+// Drawn in this order: the pupil moves, and the eyelids cover its edges. Characters are taller than they are wide, so
+// the artwork gets stretched to fit them. Some versions of Firefox only do that if the SVG allows it.
+const LAYERS = ["back-of-eye", "eye", "eyelid"].map(
+  (name) => `/branding/logo-icon-split/${name}.svg#svgView(preserveAspectRatio(none))`
+);
 
 const loadImage = (src: string) =>
   new Promise<HTMLImageElement>((resolve, reject) => {
@@ -100,10 +103,7 @@ const AsciiEye = ({ className }: { className?: string }) => {
             line += " ";
             continue;
           }
-          const g = data[i + 1];
-          const b = data[i + 2];
-          // The eyelid artwork has red shapes underneath that show at its edges. No real color in the logo has more red than blue.
-          const r = Math.min(data[i], b);
+          const [r, g, b] = data.subarray(i, i + 3);
           const brightness = (r * 0.3 + g * 0.59 + b * 0.11) / 255;
           const ripple = still ? 0 : Math.sin(col * 0.22 + row * 0.35 - time / 700) * 0.1;
           const ink = (light ? (1 - brightness) ** 0.6 : brightness) * 0.82 + 0.1 + ripple;

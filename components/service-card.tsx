@@ -21,8 +21,8 @@ const ServiceCard = ({ service, num, className }: ServiceCardProps) => {
           "group relative flex h-full flex-col rounded-[inherit] bg-background p-10",
           // z-index rises at once but eases back down, so a card stays above its neighbours until it has
           // settled, yet below the next one being hovered
-          "z-0 [transition:scale_350ms_cubic-bezier(0.34,1.4,0.64,1),translate_600ms_cubic-bezier(0.22,1,0.36,1),box-shadow_250ms_ease,background-color_250ms_ease,z-index_600ms_linear]",
-          "hover:z-20 hover:scale-[1.04] hover:bg-muted hover:shadow-[0_0_0_1px_var(--border-bolder),0_24px_56px_var(--window-shadow)] hover:[transition-duration:350ms,600ms,250ms,250ms,0s]",
+          "z-0 [transition:scale_350ms_cubic-bezier(0.34,1.4,0.64,1),box-shadow_250ms_ease,background-color_250ms_ease,z-index_600ms_linear]",
+          "hover:z-20 hover:scale-[1.04] hover:bg-muted hover:shadow-[0_0_0_1px_var(--border-bolder),0_24px_56px_var(--window-shadow)] hover:[transition-duration:350ms,250ms,250ms,0s]",
           "[translate:var(--pull-x,0px)_var(--pull-y,0px)] motion-reduce:hover:scale-100"
         )}
       >
@@ -33,10 +33,10 @@ const ServiceCard = ({ service, num, className }: ServiceCardProps) => {
             className={cn(
               "absolute -top-8 -right-8 h-44 w-44 [mask-image:linear-gradient(to_top_right,rgba(0,0,0,0.25)_0%,black_65%)] stroke-2 text-primary opacity-[0.35] dark:opacity-[0.18]",
               "group-hover:top-16 group-hover:right-16 motion-reduce:group-hover:-top-8 motion-reduce:group-hover:-right-8",
-              "[transition:top_350ms_var(--ease-out),right_350ms_var(--ease-out),scale_450ms_cubic-bezier(0.34,1.56,0.64,1),rotate_450ms_cubic-bezier(0.34,1.56,0.64,1),translate_1000ms_cubic-bezier(0.22,1,0.36,1),opacity_250ms_ease,color_250ms_ease]",
-              "[translate:calc(var(--pull-x,0px)*2.2)_calc(var(--pull-y,0px)*2.2)]",
+              "[transition:top_350ms_var(--ease-out),right_350ms_var(--ease-out),scale_450ms_cubic-bezier(0.34,1.56,0.64,1),rotate_450ms_cubic-bezier(0.34,1.56,0.64,1),transform_1000ms_cubic-bezier(0.22,1,0.36,1),opacity_250ms_ease,color_250ms_ease]",
+              "[translate:calc(var(--drift-x,0px)*2.2)_calc(var(--drift-y,0px)*2.2)]",
               // Keeps the icon clear of the page edge on narrower windows
-              "max-xl:group-hover:[translate:calc(var(--pull-x,0px)*2.2-16px)_calc(var(--pull-y,0px)*2.2)]",
+              "max-xl:group-hover:[transform:translateX(-16px)]",
               "group-hover:scale-105 group-hover:rotate-6 group-hover:text-[color-mix(in_srgb,var(--primary)_55%,var(--muted))] group-hover:opacity-100 dark:group-hover:opacity-100",
               "motion-reduce:group-hover:scale-100 motion-reduce:group-hover:rotate-0"
             )}
