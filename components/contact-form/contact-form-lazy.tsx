@@ -2,8 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { ChevronDownIcon, SendHorizonalIcon } from "lucide-react";
+import { SendHorizonalIcon } from "lucide-react";
 
+import type { ContactFormEvents } from "@/components/contact-form/contact-form";
+import ServicePicker from "@/components/contact-form/service-picker";
 import { cn } from "@/lib/utils";
 import { inputClass, labelClass } from "../../lib/helpers/contact-form-field-styles";
 
@@ -26,34 +28,29 @@ const FormSkeleton = () => (
     style={{ display: "block" }}
   >
     <div className="flex flex-col gap-5" aria-hidden>
-      <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
-        <SkelGroup label="First Name">
+      <div className="grid grid-cols-2 gap-x-4 gap-y-5 max-sm:grid-cols-1">
+        <SkelGroup label="Your name">
           <input className={inputClass} disabled />
         </SkelGroup>
-        <SkelGroup label="Last Name">
+        <SkelGroup label="Business (optional)">
           <input className={inputClass} disabled />
         </SkelGroup>
       </div>
       <SkelGroup label="Email">
         <input className={inputClass} disabled />
       </SkelGroup>
-      <SkelGroup label="Service Needed">
-        <div className="relative">
-          <input className={cn(inputClass, "pr-10")} disabled />
-          <ChevronDownIcon className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-        </div>
-      </SkelGroup>
-      <SkelGroup label="Project Details">
+      <ServicePicker disabled />
+      <SkelGroup label="What do you have in mind?">
         <textarea className={cn(inputClass, "min-h-[120px] resize-y")} disabled />
       </SkelGroup>
-      <button disabled className="w-full rounded-lg border-none px-8 py-4 text-[0.9rem] tracking-[0.03em]">
+      <button disabled className="w-full rounded-lg border-none px-8 py-4 text-[0.9rem]">
         <span className="flex flex-row items-center justify-center gap-2">
           Send Message
           <SendHorizonalIcon className="w-4" />
         </span>
       </button>
       <div className="flex flex-row items-center justify-center">
-        <p className="text-[0.95rem] leading-[1.75] text-muted-foreground">This form is protected by reCAPTCHA.</p>
+        <p className="text-[0.8rem] text-muted-foreground">This form is protected by reCAPTCHA.</p>
       </div>
     </div>
   </phantom-ui>
@@ -63,7 +60,7 @@ const ContactForm = dynamic(() => import("@/components/contact-form/contact-form
   ssr: false,
 });
 
-const LazyContactForm = () => {
+const LazyContactForm = (events: ContactFormEvents) => {
   const ref = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   const [ready, setReady] = useState(false);
@@ -95,7 +92,7 @@ const LazyContactForm = () => {
         <div
           className={cn("col-start-1 row-start-1 transition-opacity duration-500", ready ? "opacity-100" : "opacity-0")}
         >
-          <ContactForm onReady={() => setReady(true)} />
+          <ContactForm onReady={() => setReady(true)} {...events} />
         </div>
       )}
       {showSkeleton && (

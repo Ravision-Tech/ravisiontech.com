@@ -2,19 +2,38 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronDownIcon, Loader2Icon, SendHorizonalIcon, SparklesIcon } from "lucide-react";
+import { CheckIcon, Loader2Icon, SendHorizonalIcon } from "lucide-react";
 import ReCAPTCHA from "react-google-recaptcha";
 import { GoogleReCaptchaProvider, useGoogleReCaptcha } from "react-google-recaptcha-v3";
 
-import Button from "@/components/button";
+import ServicePicker from "@/components/contact-form/service-picker";
+import LensButton from "@/components/lens-button";
+import { ContactDraft, ContactField, EMPTY_DRAFT, MAX_LENGTH } from "@/lib/helpers/contact-draft";
 import { cn } from "@/lib/utils";
 import { inputClass, labelClass } from "../../lib/helpers/contact-form-field-styles";
 
-const ContactFormInner = () => {
+export interface ContactFormEvents {
+  onDraftChange?: (draft: ContactDraft) => void;
+  onFieldFocus?: (field: ContactField | null) => void;
+  onSent?: () => void;
+}
+
+const readDraft = (form: HTMLFormElement): ContactDraft => {
+  const data = new FormData(form);
+  const read = (field: ContactField) => String(data.get(field) ?? "");
+  return {
+    name: read("name"),
+    business: read("business"),
+    email: read("email"),
+    service: read("service"),
+    details: read("details"),
+  };
+};
+
+const ContactFormInner = ({ onDraftChange, onFieldFocus, onSent }: ContactFormEvents) => {
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [service, setService] = useState("");
   const [showV2, setShowV2] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const recaptchaV2Ref = useRef<ReCAPTCHA>(null);
@@ -22,16 +41,11 @@ const ContactFormInner = () => {
 
   const submit = useCallback(
     async (captchaToken: string, version: "v2" | "v3") => {
-      const data = new FormData(formRef.current!);
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          firstName: data.get("firstName"),
-          lastName: data.get("lastName"),
-          email: data.get("email"),
-          service,
-          details: data.get("details"),
+          ...readDraft(formRef.current!),
           captchaToken,
           captchaVersion: version,
         }),
@@ -47,14 +61,14 @@ const ContactFormInner = () => {
       if (!res.ok) throw new Error();
 
       setSent(true);
+      onSent?.();
       setError(null);
-      setService("");
       setShowV2(false);
       recaptchaV2Ref.current?.reset();
       formRef.current?.reset();
       setTimeout(() => setSent(false), 3500);
     },
-    [service]
+    [onSent]
   );
 
   async function handleSubmit(e: React.FormEvent) {
@@ -93,19 +107,46 @@ const ContactFormInner = () => {
   }
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-5">
-      <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
+    <form
+      ref={formRef}
+      onSubmit={handleSubmit}
+      onInput={(e) => onDraftChange?.(readDraft(e.currentTarget))}
+      onFocus={(e) => {
+        const field = e.target.getAttribute("name");
+        onFieldFocus?.(field && field in EMPTY_DRAFT ? (field as ContactField) : null);
+      }}
+      onBlur={() => onFieldFocus?.(null)}
+      className="flex flex-col gap-5"
+    >
+      <div className="grid grid-cols-2 gap-x-4 gap-y-5 max-sm:grid-cols-1">
         <div className="flex flex-col gap-[0.45rem]">
-          <label htmlFor="firstName" className={labelClass}>
-            First Name
+          <label htmlFor="name" className={labelClass}>
+            Your name
           </label>
-          <input id="firstName" className={inputClass} type="text" name="firstName" placeholder="John" required />
+          <input
+            id="name"
+            className={inputClass}
+            type="text"
+            name="name"
+            maxLength={MAX_LENGTH.name}
+            placeholder="John Smith"
+            autoComplete="name"
+            required
+          />
         </div>
         <div className="flex flex-col gap-[0.45rem]">
-          <label htmlFor="lastName" className={labelClass}>
-            Last Name
+          <label htmlFor="business" className={labelClass}>
+            Business (optional)
           </label>
-          <input id="lastName" className={inputClass} type="text" name="lastName" placeholder="Smith" />
+          <input
+            id="business"
+            className={inputClass}
+            type="text"
+            name="business"
+            maxLength={MAX_LENGTH.business}
+            placeholder="Smith & Co."
+            autoComplete="organization"
+          />
         </div>
       </div>
 
@@ -113,46 +154,30 @@ const ContactFormInner = () => {
         <label htmlFor="email" className={labelClass}>
           Email
         </label>
-        <input id="email" className={inputClass} type="email" name="email" placeholder="john@company.com" required />
+        <input
+          id="email"
+          className={inputClass}
+          type="email"
+          name="email"
+          maxLength={MAX_LENGTH.email}
+          placeholder="john@company.com"
+          autoComplete="email"
+          required
+        />
       </div>
 
-      <div className="flex flex-col gap-[0.45rem]">
-        <label htmlFor="service" className={labelClass}>
-          Service Needed
-        </label>
-        <div className="relative">
-          <select
-            id="service"
-            className={cn(inputClass, "pr-10", service === "" && "cursor-pointer text-dim")}
-            value={service}
-            onChange={(e) => setService(e.target.value)}
-            required
-          >
-            <option value="" disabled>
-              What do you need?
-            </option>
-            <option>Web Development</option>
-            <option>Web Design</option>
-            <option>E-Commerce</option>
-            <option>SEO &amp; Performance</option>
-            <option>Full Package</option>
-            <option>Iris CMS</option>
-            <option>Other</option>
-            <option>Not Sure Yet</option>
-          </select>
-          <ChevronDownIcon className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-        </div>
-      </div>
+      <ServicePicker />
 
       <div className="flex flex-col gap-[0.45rem]">
         <label htmlFor="details" className={labelClass}>
-          Project Details
+          What do you have in mind?
         </label>
         <textarea
           id="details"
           className={cn(inputClass, "min-h-[120px] resize-y")}
           name="details"
-          placeholder="Tell us about your project, goals, timeline, budget..."
+          maxLength={MAX_LENGTH.details}
+          placeholder="What your business does and what the site should help with. A sentence or two is plenty."
           required
         />
       </div>
@@ -166,20 +191,21 @@ const ContactFormInner = () => {
         </div>
       )}
 
-      <Button
+      <LensButton
         type="submit"
+        code={sent || loading ? undefined : "sendMessage"}
         disabled={sent || loading}
         className={cn(
-          "w-full border-none py-4 text-[0.9rem] tracking-[0.03em] max-md:hover:scale-100",
+          "w-full border-none py-4 text-[0.9rem]",
           sent
-            ? "cursor-not-allowed bg-brand-success text-foreground opacity-100 hover:translate-y-0 hover:opacity-100"
-            : "disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
+            ? "cursor-not-allowed bg-brand-success text-foreground opacity-100 hover:bg-brand-success active:scale-100"
+            : "disabled:cursor-not-allowed disabled:opacity-60"
         )}
       >
         {sent ? (
           <span className="flex flex-row items-center justify-center gap-2">
-            Message Sent!
-            <SparklesIcon className="w-4" />
+            Message sent
+            <CheckIcon className="w-4" />
           </span>
         ) : loading ? (
           <span className="flex flex-row items-center justify-center gap-2">
@@ -192,11 +218,11 @@ const ContactFormInner = () => {
             <SendHorizonalIcon className="w-4" />
           </span>
         )}
-      </Button>
+      </LensButton>
 
       {error && <p className="text-center font-mono text-[0.85rem] text-red-500">{error}</p>}
       <div className="flex flex-row items-center justify-center">
-        <p className="text-[0.95rem] leading-[1.75] text-muted-foreground">
+        <p className="text-[0.8rem] text-muted-foreground">
           This form is protected by{" "}
           <Link
             href="https://www.google.com/recaptcha"
@@ -212,14 +238,14 @@ const ContactFormInner = () => {
   );
 };
 
-const ContactForm = ({ onReady }: { onReady?: () => void }) => {
+const ContactForm = ({ onReady, ...events }: ContactFormEvents & { onReady?: () => void }) => {
   useEffect(() => {
     onReady?.();
   }, [onReady]);
 
   return (
     <GoogleReCaptchaProvider reCaptchaKey={process.env.NEXT_PUBLIC_RECAPTCHA_V3_SITE_KEY!}>
-      <ContactFormInner />
+      <ContactFormInner {...events} />
     </GoogleReCaptchaProvider>
   );
 };

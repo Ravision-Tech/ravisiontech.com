@@ -12,7 +12,7 @@ import Navbar from "@/components/navbar";
 import ScrollToTop from "@/components/scroll-to-top";
 import { Branding } from "@/lib/branding";
 import { DomainURL } from "@/lib/links";
-import { StructuredData } from "@/lib/seo";
+import { SiteDescription, StructuredData } from "@/lib/seo";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -27,36 +27,16 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(DomainURL),
   title: `${Branding.Name} – Web Development Studio`,
-  description: `${Branding.Name} builds high-performance websites that rank in search and keep people looking. Custom web development, design, e-commerce, and SEO.`,
-  icons: {
-    icon: [
-      {
-        url: Branding.BrandAssets.logomarks.logomark.svg,
-        href: Branding.BrandAssets.logomarks.logomark.svg,
-      },
-    ],
-  },
+  description: SiteDescription,
   openGraph: {
     type: "website",
     url: DomainURL,
     siteName: Branding.Name,
     title: `${Branding.Name} – Web Development Studio`,
-    images: [
-      {
-        url: Branding.SocialPreviewImage,
-        alt: `${Branding.Name} – We build sites worth staring at.`,
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${Branding.Name} – Web Development Studio`,
-    images: [
-      {
-        url: Branding.SocialPreviewImage,
-        alt: `${Branding.Name} – We build sites worth staring at.`,
-      },
-    ],
   },
 };
 
@@ -76,7 +56,7 @@ const RootLayout = ({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(StructuredData.JsonLd).replace(/</g, "\\u003c"),
+            __html: JSON.stringify(StructuredData).replace(/</g, "\\u003c"),
           }}
         />
 

@@ -19,6 +19,8 @@ const ScrollLink = ({ href, onClick, children, ...props }: ScrollLinkProps) => {
       if (element) {
         element.scrollIntoView({ behavior: "smooth" });
       }
+    } else if (hrefString === window.location.pathname) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
 

@@ -52,6 +52,5 @@ export const Branding = {
   Email: "hello@ravisiontech.com",
   BrandAssets,
   BrandColors,
-  SocialPreviewImage: "/branding/meta-images/ravision-tech-social-preview-image.png",
-  LegalCopyright: `© ${new Date().getFullYear()} Ravision Tech LLC — All rights reserved`,
+  LegalCopyright: `© ${new Date().getFullYear()} Ravision Tech LLC. All rights reserved.`,
 };

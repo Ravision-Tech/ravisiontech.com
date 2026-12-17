@@ -1,5 +1,8 @@
-import Button from "@/components/button";
+import { ArrowRightIcon } from "lucide-react";
+
+import CopyEmail from "@/components/copy-email";
 import HeroWindow from "@/components/hero-window";
+import LensButton from "@/components/lens-button";
 
 const HeroSection = () => {
   return (
@@ -21,17 +24,19 @@ const HeroSection = () => {
             className="animate-fade-up mb-12 max-w-[460px] text-[1.1rem] leading-[1.75] font-normal text-muted-foreground"
             style={{ animationDelay: "0.22s" }}
           >
-            Most websites disappear into the digital noise. We build high-performance sites that stop the scroll, rank
-            in search, and give people a reason to stay.
+            Most websites blend into the background. We build fast sites that catch the eye, rank in search, and give
+            people a reason to stay.
           </p>
 
-          <div className="animate-fade-up flex flex-wrap items-center gap-4" style={{ animationDelay: "0.32s" }}>
-            <Button href="#contact" className="max-sm:scale-105">
+          <div
+            className="animate-fade-up flex flex-wrap items-center gap-x-6 gap-y-4"
+            style={{ animationDelay: "0.32s" }}
+          >
+            <LensButton href="#contact" code="getInTouch">
               Get in Touch
-            </Button>
-            <Button href="#services" variant="secondary">
-              See Services
-            </Button>
+              <ArrowRightIcon className="h-4 w-4" />
+            </LensButton>
+            <CopyEmail />
           </div>
         </div>
 

@@ -18,7 +18,7 @@ const FooterIconLink = ({ linkName, link, icon, iconClassName }: FooterIconLinkP
       href={link}
       target="_blank"
       aria-label={linkName}
-      className="text-dim transition-colors duration-200 hover:text-primary"
+      className="flex h-10 w-10 items-center justify-center text-dim transition-[color,rotate,scale] duration-300 hover:scale-110 hover:rotate-6 hover:text-primary"
     >
       <IconComponent className={cn("h-4 w-4", iconClassName)} />
     </Link>

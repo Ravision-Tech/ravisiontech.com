@@ -1,16 +1,45 @@
 import { NextResponse } from "next/server";
-import { google } from "googleapis";
+import { Resend } from "resend";
 
-import BuildEmailHtml from "./emailTemplate";
+import { MAX_LENGTH } from "@/lib/helpers/contact-draft";
+import { escapeHtml, isEmail, splitHtml, toSingleLine } from "@/lib/helpers/email-safety";
 
-const TO = process.env.CONTACT_EMAIL_TO!;
+const TEMPLATE = "contact-form-submission";
+
+// Resend rejects template variables over 2,000 characters, so the template has DETAILS_1 to DETAILS_5 in a row
+const VARIABLE_LENGTH = 2000;
+const DETAILS_PARTS = 5;
 
 export async function POST(req: Request) {
   try {
-    const { firstName, lastName, email, service, details, captchaToken, captchaVersion } = await req.json();
+    const { captchaToken, captchaVersion, ...fields } = await req.json();
+    const name = toSingleLine(fields.name);
+    const business = toSingleLine(fields.business);
+    const email = toSingleLine(fields.email);
+    const service = toSingleLine(fields.service);
+    const details = String(fields.details ?? "")
+      .replace(/\r\n?/g, "\n")
+      .trim();
 
-    if (!firstName || !email || !service || !details) {
+    if (!name || !email || !service || !details) {
       return NextResponse.json({ error: "Missing required fields." }, { status: 400 });
+    }
+
+    if (!isEmail(email)) {
+      return NextResponse.json({ error: "Invalid email address." }, { status: 400 });
+    }
+
+    const detailsParts = splitHtml(escapeHtml(details).replace(/\n/g, "<br>"), VARIABLE_LENGTH);
+
+    if (
+      name.length > MAX_LENGTH.name ||
+      business.length > MAX_LENGTH.business ||
+      email.length > MAX_LENGTH.email ||
+      service.length > MAX_LENGTH.service ||
+      details.length > MAX_LENGTH.details ||
+      detailsParts.length > DETAILS_PARTS
+    ) {
+      return NextResponse.json({ error: "Message is too long." }, { status: 400 });
     }
 
     const secretKey =
@@ -31,82 +60,26 @@ export async function POST(req: Request) {
       return NextResponse.json({ requireChallenge: true });
     }
 
-    const auth = new google.auth.GoogleAuth({
-      credentials: {
-        client_email: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
-        private_key: process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, "\n"),
-      },
-      scopes: ["https://www.googleapis.com/auth/gmail.send"],
-      clientOptions: {
-        subject: TO,
+    const resend = new Resend(process.env.RESEND_API_KEY);
+
+    const { error } = await resend.emails.send({
+      to: process.env.CONTACT_EMAIL_TO!,
+      replyTo: email,
+      subject: `New inquiry: ${business ? `${name} (${business})` : name} - ${service}`,
+      template: {
+        id: TEMPLATE,
+        // Resend puts these into the HTML as they are, so they have to be escaped here
+        variables: {
+          NAME: escapeHtml(name),
+          SENDER_EMAIL: escapeHtml(email),
+          SERVICE: escapeHtml(service),
+          ...(business && { BUSINESS: escapeHtml(business) }),
+          ...Object.fromEntries(detailsParts.map((part, i) => [`DETAILS_${i + 1}`, part])),
+        },
       },
     });
 
-    const gmail = google.gmail({ version: "v1", auth });
-
-    const name = [firstName, lastName].filter(Boolean).join(" ");
-    const subjectText = `New Inquiry: ${name} - ${service}`;
-    const subject = `=?UTF-8?B?${Buffer.from(subjectText).toString("base64")}?=`;
-
-    const detailsEscaped = details
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/\n/g, "<br>");
-
-    const htmlBody = BuildEmailHtml({ name, email, service, detailsEscaped });
-
-    const plainBody = [
-      `New Contact Form Inquiry`,
-      `==================`,
-      ``,
-      `From:    ${name} <${email}>`,
-      `Service: ${service}`,
-      ``,
-      `Details`,
-      `-------`,
-      details,
-      ``,
-    ].join("\n");
-
-    const boundary = "----=_MimeBoundary_ravisiontech";
-
-    const encode = (s: string) =>
-      Buffer.from(s)
-        .toString("base64")
-        .match(/.{1,76}/g)!
-        .join("\n");
-
-    const raw = Buffer.from(
-      [
-        `From: ${name} via Contact Form <${TO}>`,
-        `To: ${TO}`,
-        `Reply-To: ${name} <${email}>`,
-        `Subject: ${subject}`,
-        `MIME-Version: 1.0`,
-        `Content-Type: multipart/alternative; boundary="${boundary}"`,
-        ``,
-        `--${boundary}`,
-        `Content-Type: text/plain; charset=utf-8`,
-        `Content-Transfer-Encoding: base64`,
-        ``,
-        encode(plainBody),
-        ``,
-        `--${boundary}`,
-        `Content-Type: text/html; charset=utf-8`,
-        `Content-Transfer-Encoding: base64`,
-        ``,
-        encode(htmlBody),
-        ``,
-        `--${boundary}--`,
-      ].join("\n")
-    )
-      .toString("base64")
-      .replace(/\+/g, "-")
-      .replace(/\//g, "_")
-      .replace(/=+$/, "");
-
-    await gmail.users.messages.send({ userId: "me", requestBody: { raw } });
+    if (error) throw error;
 
     return NextResponse.json({ ok: true });
   } catch (err) {

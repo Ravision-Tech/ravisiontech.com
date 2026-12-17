@@ -248,25 +248,36 @@ html {
   scroll-behavior: smooth;
 }
 
+/* The size of the lens on buttons. Registered so it can have a transition of its own. */
+@property --lens-r {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 /* Brand utilities */
 @layer utilities {
   .font-mono-brand {
     font-family: var(--font-jetbrains-mono), monospace;
   }
-  .animate-ticker {
-    animation: ticker 28s linear infinite;
-  }
   .animate-fade-up {
     animation: fadeUp 0.7s ease both;
   }
-}
-
-@keyframes ticker {
-  0% {
-    transform: translateX(0);
+  .animate-sketch {
+    animation: sketch 0.4s ease-out both;
   }
-  100% {
-    transform: translateX(-50%);
+  .animate-shine {
+    animation: shine 0.9s 0.2s ease-in-out both;
+  }
+  .animate-focus {
+    animation: focus 0.9s ease-out backwards;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .animate-sketch,
+    .animate-shine,
+    .animate-focus {
+      animation: none;
+    }
   }
 }
 
@@ -278,6 +289,34 @@ html {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes sketch {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes shine {
+  to {
+    left: 125%;
+  }
+}
+
+@keyframes blink {
+  50% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes focus {
+  from {
+    opacity: 0;
+    filter: blur(14px);
   }
 }
 

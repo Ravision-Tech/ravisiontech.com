@@ -1,44 +1,55 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronUp } from "lucide-react";
+import { ArrowUp } from "lucide-react";
+
+import Pull from "./pull";
 
 const SCROLL_THRESHOLD = 400;
-const FACE_OFFSET = 24;
-const MAX_TILT = 10;
-const REST_TRANSFORM = "rotateX(-16deg) rotateY(-20deg)";
+const GAP = 24;
+const NAVBAR_HEIGHT = 64;
 
-const faces: { rotate: string; brightness: number; content?: React.ReactNode }[] = [
-  {
-    rotate: `rotateY(0deg) translateZ(${FACE_OFFSET}px)`, // front
-    brightness: 1.1,
-    content: <ChevronUp className="h-6 w-6" strokeWidth={2.5} />,
-  },
-  { rotate: `rotateX(90deg) translateZ(${FACE_OFFSET}px)`, brightness: 1.45 }, // top
-  { rotate: `rotateY(90deg) translateZ(${FACE_OFFSET}px)`, brightness: 0.7 }, // right
-  { rotate: `rotateY(-90deg) translateZ(${FACE_OFFSET}px)`, brightness: 0.55 }, // left
-  { rotate: `rotateY(180deg) translateZ(${FACE_OFFSET}px)`, brightness: 0.7 }, // back
-  { rotate: `rotateX(-90deg) translateZ(${FACE_OFFSET}px)`, brightness: 0.4 }, // bottom
-];
+// The lines of the iris, drawn from the top clockwise. Uneven lengths make them look grown instead of measured.
+const FIBERS = Array.from({ length: 54 }, (_, i) => ({ angle: (i * 360) / 54, inner: 15.5 + ((i * 7) % 5) * 0.8 }));
 
 const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
 
-const GAP = 24;
+const Iris = ({ className }: { className: string }) => (
+  <svg viewBox="-28 -28 56 56" aria-hidden className={`absolute inset-0 h-full w-full ${className}`}>
+    {FIBERS.map(({ angle, inner }) => (
+      <line
+        key={angle}
+        y1={-inner}
+        y2={-24}
+        transform={`rotate(${angle})`}
+        stroke="currentColor"
+        strokeWidth={1.3}
+        strokeLinecap="round"
+      />
+    ))}
+  </svg>
+);
 
+/** An eye that leads back to the top. Its iris fills with color as the page is read. */
 const ScrollToTop = () => {
   const [visible, setVisible] = useState(false);
-  const buttonRef = useRef<HTMLButtonElement>(null);
-  const cubeRef = useRef<HTMLDivElement>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const eyeRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
       setVisible(window.scrollY > SCROLL_THRESHOLD);
 
-      const button = buttonRef.current;
-      if (!button) return;
+      const wrapper = wrapperRef.current;
       const footer = document.querySelector("footer");
-      const overlap = footer ? window.innerHeight - footer.getBoundingClientRect().top : 0;
-      button.style.bottom = `${overlap > 0 ? overlap + GAP : GAP}px`;
+      if (!wrapper || !footer) return;
+      const overlap = window.innerHeight - footer.getBoundingClientRect().top;
+      const highest = window.innerHeight - NAVBAR_HEIGHT - GAP - wrapper.offsetHeight;
+      wrapper.style.bottom = `${clamp(overlap + GAP, GAP, highest)}px`;
+
+      // The iris is full once the footer comes into view
+      const scrollable = window.scrollY - overlap;
+      wrapper.style.setProperty("--read", `${clamp(window.scrollY / Math.max(scrollable, 1), 0, 1) * 360}deg`);
     };
 
     onScroll();
@@ -50,64 +61,51 @@ const ScrollToTop = () => {
     };
   }, []);
 
-  const frameRef = useRef(0);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
-    const cube = cubeRef.current;
-    if (!cube || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const rect = e.currentTarget.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5; // -0.5..0.5
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-
-    cancelAnimationFrame(frameRef.current);
-    frameRef.current = requestAnimationFrame(() => {
-      const rotateY = clamp(px * 2 * MAX_TILT, -MAX_TILT, MAX_TILT);
-      const rotateX = clamp(-py * 2 * MAX_TILT, -MAX_TILT, MAX_TILT);
-      cube.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-    });
-  };
-
-  const handleMouseLeave = () => {
-    cancelAnimationFrame(frameRef.current);
-    if (cubeRef.current) cubeRef.current.style.transform = REST_TRANSFORM;
-  };
-
   const scrollToTop = () => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce) {
+      eyeRef.current?.animate({ transform: ["scaleY(1)", "scaleY(0.08)", "scaleY(1)"] }, 260);
+    }
     window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
   };
 
   return (
-    <button
-      ref={buttonRef}
-      type="button"
-      onClick={scrollToTop}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      aria-label="Scroll back to top"
+    <Pull
+      ref={wrapperRef}
+      distance={3}
+      inert={!visible}
       style={{ bottom: GAP }}
-      className={`fixed right-6 z-50 h-12 w-12 cursor-pointer transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] [perspective:340px] motion-reduce:transition-none ${
-        visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
+      className={`fixed right-6 z-50 h-14 w-14 transition-[opacity,scale] duration-300 ease-out motion-reduce:transition-none ${
+        visible ? "opacity-100" : "scale-75 opacity-0"
       }`}
     >
-      <div
-        ref={cubeRef}
-        className="relative h-full w-full transition-transform duration-[600ms] ease-out [transform-style:preserve-3d]"
-        style={{ transform: REST_TRANSFORM }}
+      <button
+        type="button"
+        onClick={scrollToTop}
+        aria-label="Scroll back to top"
+        className="group h-full w-full cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
-        {faces.map((face, i) => (
-          <span
-            key={i}
-            aria-hidden={i !== 0}
-            className="absolute inset-0 flex items-center justify-center bg-[#23272e] text-primary ring-1 ring-white/10 [backface-visibility:hidden] ring-inset"
-            style={{ transform: face.rotate, filter: `brightness(${face.brightness})` }}
-          >
-            {face.content}
+        <span
+          ref={eyeRef}
+          className="relative flex h-full w-full items-center justify-center rounded-full border border-border-strong bg-background"
+        >
+          <span className="absolute -inset-px transition-[rotate] duration-500 ease-out group-hover:rotate-[20deg] motion-reduce:transition-none">
+            <Iris className="text-border-strong" />
+            <Iris className="[mask-image:conic-gradient(from_-3deg,#000_var(--read),transparent_calc(var(--read)+12deg))] text-primary" />
           </span>
-        ))}
-      </div>
-    </button>
+          <span className="relative flex h-[26px] w-[26px] translate-x-(--pull-x,0px) translate-y-(--pull-y,0px) items-center justify-center overflow-hidden rounded-full bg-[#0a0a0a] text-brand-light transition-[scale] duration-300 ease-out group-hover:scale-[1.18] motion-reduce:transition-none">
+            {/* On hover one arrow leaves through the top while the other follows from below */}
+            <span className="flex h-[26px] flex-col transition-[translate] duration-300 ease-out group-hover:-translate-y-full motion-reduce:transition-none">
+              {[0, 1].map((i) => (
+                <span key={i} className="flex h-[26px] w-[26px] shrink-0 items-center justify-center">
+                  <ArrowUp className="h-3.5 w-3.5" strokeWidth={2.75} />
+                </span>
+              ))}
+            </span>
+          </span>
+        </span>
+      </button>
+    </Pull>
   );
 };
 
