@@ -42,7 +42,7 @@ const LensButton = ({ code, className, children, ...props }: LensButtonProps) =>
         <span
           ref={lensRef}
           aria-hidden
-          className="font-mono-brand pointer-events-none absolute inset-0 flex items-center justify-center rounded-[inherit] bg-[#090c0c] font-medium whitespace-pre text-[#f5f5f5] ring-1 ring-brand transition-[--lens-r] duration-300 ease-out [clip-path:circle(var(--lens-r)_at_var(--x,50%)_var(--y,50%))] ring-inset group-hover:[--lens-r:40px] group-focus-visible:[--lens-r:150%] group-active:[--lens-r:150%] motion-reduce:transition-none"
+          className="font-mono-brand pointer-events-none absolute inset-0 flex items-center justify-center rounded-[inherit] bg-[#090c0c] font-medium whitespace-pre text-[#f5f5f5] ring-1 ring-brand transition-[--lens-r] duration-300 ease-out [clip-path:circle(calc(var(--lens-r))_at_var(--x,50%)_var(--y,50%))] ring-inset group-hover:[--lens-r:40px] group-focus-visible:[--lens-r:150%] group-active:[--lens-r:150%] motion-reduce:transition-none"
         >
           <span className="text-brand">{code}</span>();
         </span>
