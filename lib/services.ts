@@ -29,7 +29,7 @@ export const SERVICES: Service[] = [
   {
     icon: ActivityIcon,
     name: "SEO & Performance",
-    desc: "If no one can find your site, does it even exist? We bake Core Web Vitals in from day one, so Google finds you before your competition does.",
+    desc: "We improve load times, make your pages easier for search engines to understand, and use analytics to see what’s working.",
     tags: ["Core Web Vitals", "On-Page SEO", "Analytics"],
   },
 ];

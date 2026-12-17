@@ -24,8 +24,7 @@ const HeroSection = () => {
             className="animate-fade-up mb-12 max-w-[460px] text-[1.1rem] leading-[1.75] font-normal text-muted-foreground"
             style={{ animationDelay: "0.22s" }}
           >
-            Most websites blend into the background. We build fast sites that catch the eye, rank in search, and give
-            people a reason to stay.
+            We design and build custom websites and online stores, with SEO and performance built in.
           </p>
 
           <div

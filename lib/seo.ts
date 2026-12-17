@@ -4,7 +4,8 @@ import { Branding } from "./branding";
 import { DomainURL, GitHubURL, InstagramURL, LinkedInURL, YouTubeURL } from "./links";
 import { SERVICES } from "./services";
 
-export const SiteDescription = `${Branding.Name} builds high-performance websites that rank in search and keep people looking. Custom web development, design, e-commerce, and SEO.`;
+export const SiteTitle = `Custom Web Design & Development | ${Branding.Name}`;
+export const SiteDescription = `${Branding.Name} designs and develops custom websites and online stores with SEO and performance built in.`;
 
 const organizationId = `${DomainURL}/#organization`;
 

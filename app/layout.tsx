@@ -12,7 +12,7 @@ import Navbar from "@/components/navbar";
 import ScrollToTop from "@/components/scroll-to-top";
 import { Branding } from "@/lib/branding";
 import { DomainURL } from "@/lib/links";
-import { SiteDescription, StructuredData } from "@/lib/seo";
+import { SiteDescription, SiteTitle, StructuredData } from "@/lib/seo";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -26,17 +26,17 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(DomainURL),
-  title: `${Branding.Name} – Web Development Studio`,
+  title: SiteTitle,
   description: SiteDescription,
   openGraph: {
     type: "website",
     url: DomainURL,
     siteName: Branding.Name,
-    title: `${Branding.Name} – Web Development Studio`,
+    title: SiteTitle,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${Branding.Name} – Web Development Studio`,
+    title: SiteTitle,
   },
 };
 
