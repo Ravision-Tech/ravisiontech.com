@@ -13,6 +13,9 @@ import NavLink from "./nav-link";
 
 const { white, black } = Branding.BrandAssets.wordmarks.long;
 
+// A little longer than the menu's closing transition
+const MENU_CLOSE_MS = 450;
+
 const barClass =
   "absolute h-[2px] w-5 rounded-full bg-current transition-[translate,rotate,opacity] duration-300 ease-in-out";
 
@@ -20,6 +23,7 @@ export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const unlockScrollRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 40);
@@ -39,11 +43,15 @@ export const Navbar = () => {
     const desktop = window.matchMedia("(min-width: 768px)");
     const closeOnDesktop = () => setMobileOpen(false);
 
+    clearTimeout(unlockScrollRef.current);
     document.documentElement.style.overflow = "hidden";
     document.addEventListener("keydown", closeOnEscape);
     desktop.addEventListener("change", closeOnDesktop);
     return () => {
-      document.documentElement.style.overflow = "";
+      // Safari cancels the menu's closing animation if this changes before it ends
+      unlockScrollRef.current = setTimeout(() => {
+        document.documentElement.style.overflow = "";
+      }, MENU_CLOSE_MS);
       document.removeEventListener("keydown", closeOnEscape);
       desktop.removeEventListener("change", closeOnDesktop);
     };
@@ -51,16 +59,14 @@ export const Navbar = () => {
 
   return (
     <>
-      <header
+      <div
+        aria-hidden
         className={cn(
-          "fixed inset-x-0 top-0 z-[100] border-b transition-colors duration-300",
-          mobileOpen
-            ? "border-transparent"
-            : scrolled
-              ? "border-border-scrolled bg-[var(--navbar-bg-scrolled)] backdrop-blur-sm"
-              : "border-transparent"
+          "pointer-events-none fixed inset-x-0 top-0 z-[98] h-[65px] border-b transition-colors duration-300",
+          scrolled ? "border-border-scrolled bg-[var(--navbar-bg-scrolled)] backdrop-blur-sm" : "border-transparent"
         )}
-      >
+      />
+      <header className="fixed inset-x-0 top-0 z-[100]">
         <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-12 max-md:px-6">
           <Link
             href="/"
