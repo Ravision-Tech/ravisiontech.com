@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 import BrowserBar from "@/components/browser-bar";
 import Pull from "@/components/pull";
-import { ContactDraft, ContactField, getSiteAddress, getWorkDomain } from "@/lib/helpers/contact-draft";
+import { ContactDraft, ContactField, getSiteAddress } from "@/lib/helpers/contact-draft";
 import { cn } from "@/lib/utils";
 import { Block, Blocks, Chart, Code, Landscape, Product, QuestionMark, SearchResults } from "./site-visuals";
 
@@ -145,11 +145,7 @@ const SitePreview = ({ draft, focusedField, live }: SitePreviewProps) => {
       >
         <BrowserBar
           address={address ?? "your-business.com"}
-          addressClassName={cn(
-            "transition-colors duration-300",
-            address && "text-foreground",
-            focusedField === "email" && getWorkDomain(draft.email) && "border-primary"
-          )}
+          addressClassName={cn("transition-colors duration-300", address && "text-foreground")}
         >
           {live && (
             <span className={cn("ml-auto flex items-center gap-1 text-[9px] font-bold text-foreground", APPEAR)}>
