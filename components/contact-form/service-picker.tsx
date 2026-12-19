@@ -5,7 +5,7 @@ import { labelClass } from "../../lib/helpers/contact-form-field-styles";
 const OTHER_OPTIONS = ["Full Package", "Other", "Not Sure Yet"];
 
 const tileClass =
-  "group relative flex cursor-pointer items-center rounded-lg border border-border bg-background text-foreground transition-colors duration-200 hover:border-dim has-checked:border-primary has-checked:bg-primary/10 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary";
+  "group relative flex cursor-pointer items-center rounded-lg border border-border-field bg-background text-foreground transition-colors duration-200 hover:border-dim has-checked:border-highlight has-checked:bg-primary/10 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-highlight";
 
 const ServicePicker = ({ disabled }: { disabled?: boolean }) => {
   return (
@@ -15,7 +15,7 @@ const ServicePicker = ({ disabled }: { disabled?: boolean }) => {
         {SERVICES.map(({ name, icon: Icon }) => (
           <label key={name} className={cn(tileClass, "gap-3 px-4 py-3 text-[0.85rem] font-semibold")}>
             <input type="radio" name="service" value={name} className="sr-only" required />
-            <Icon className="h-5 w-5 shrink-0 text-dim transition-[color,rotate,scale] duration-300 group-has-checked:scale-110 group-has-checked:rotate-6 group-has-checked:text-primary" />
+            <Icon className="h-5 w-5 shrink-0 text-dim transition-[color,rotate,scale] duration-300 group-has-checked:scale-110 group-has-checked:rotate-6 group-has-checked:text-highlight" />
             {name}
           </label>
         ))}

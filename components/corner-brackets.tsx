@@ -15,7 +15,7 @@ const CornerBrackets = () => {
       className="pointer-events-none absolute -inset-x-5 -inset-y-3.5 opacity-0 transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-inset-x-2.5 group-hover:-inset-y-1.5 group-hover:opacity-100 group-focus-visible:-inset-x-2.5 group-focus-visible:-inset-y-1.5 group-focus-visible:opacity-100 motion-reduce:transition-none"
     >
       {CORNERS.map((corner) => (
-        <span key={corner} className={cn("absolute h-[7px] w-[7px] border-primary", corner)} />
+        <span key={corner} className={cn("absolute h-[7px] w-[7px] border-highlight", corner)} />
       ))}
     </span>
   );

@@ -83,7 +83,7 @@ const ScrollToTop = () => {
         type="button"
         onClick={scrollToTop}
         aria-label="Scroll back to top"
-        className="group h-full w-full cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="group h-full w-full cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight"
       >
         <span
           ref={eyeRef}

@@ -18,7 +18,7 @@ const NotFound = () => {
           <h1 className="mb-6 text-[clamp(2.75rem,5.5vw,4.75rem)] leading-[0.98] font-black tracking-[-0.04em]">
             Nothing to
             <br />
-            <em className="text-primary not-italic">see here.</em>
+            <em className="text-highlight not-italic">see here.</em>
           </h1>
           <p className="mb-10 max-w-[400px] text-[1.05rem] leading-[1.75] text-muted-foreground">
             This page doesn&apos;t exist, but your next great website could.

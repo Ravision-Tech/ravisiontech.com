@@ -66,8 +66,16 @@ const RootLayout = ({
               aria-hidden
               className="pointer-events-none fixed inset-0 z-0 bg-[linear-gradient(var(--grid-line)_1px,transparent_1px),linear-gradient(90deg,var(--grid-line)_1px,transparent_1px)] [background-size:64px_64px] bg-center"
             />
+            <a
+              href="#main-content"
+              className="fixed top-3 left-6 z-[101] -translate-y-20 rounded-lg bg-primary px-5 py-2.5 text-[0.88rem] font-bold text-primary-foreground focus:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight"
+            >
+              Skip to content
+            </a>
             <Navbar />
-            <main className="flex flex-col">{children}</main>
+            <main id="main-content" className="flex flex-col">
+              {children}
+            </main>
             <Footer />
             <ScrollToTop />
           </div>

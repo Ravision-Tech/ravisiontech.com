@@ -7,7 +7,7 @@ import Link from "next/link";
 import { Branding } from "@/lib/branding";
 import { cn } from "@/lib/utils";
 import LensButton from "./lens-button";
-import MobileMenu from "./mobile-menu";
+import MobileMenu, { MENU_ID } from "./mobile-menu";
 import MouseTrackedLogo from "./mouse-tracked-logo";
 import NavLink from "./nav-link";
 
@@ -22,6 +22,7 @@ const barClass =
 export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const unlockScrollRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -42,12 +43,18 @@ export const Navbar = () => {
     };
     const desktop = window.matchMedia("(min-width: 768px)");
     const closeOnDesktop = () => setMobileOpen(false);
+    // Keeps keyboard focus and screen readers out of the page behind the menu
+    const covered = [...(headerRef.current?.parentElement?.children ?? [])].filter(
+      (element) => element !== headerRef.current && element.id !== MENU_ID && !element.hasAttribute("inert")
+    );
 
+    covered.forEach((element) => element.setAttribute("inert", ""));
     clearTimeout(unlockScrollRef.current);
     document.documentElement.style.overflow = "hidden";
     document.addEventListener("keydown", closeOnEscape);
     desktop.addEventListener("change", closeOnDesktop);
     return () => {
+      covered.forEach((element) => element.removeAttribute("inert"));
       // Safari cancels the menu's closing animation if this changes before it ends
       unlockScrollRef.current = setTimeout(() => {
         document.documentElement.style.overflow = "";
@@ -66,13 +73,13 @@ export const Navbar = () => {
           scrolled ? "border-border-scrolled bg-[var(--navbar-bg-scrolled)] backdrop-blur-sm" : "border-transparent"
         )}
       />
-      <header className="fixed inset-x-0 top-0 z-[100]">
+      <header ref={headerRef} className="fixed inset-x-0 top-0 z-[100]">
         <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-12 max-md:px-6">
           <Link
             href="/"
             onClick={() => {
               setMobileOpen(false);
-              window.scrollTo({ top: 0, behavior: "smooth" });
+              window.scrollTo({ top: 0 });
             }}
             className="group flex items-center gap-2.5"
           >
@@ -111,7 +118,7 @@ export const Navbar = () => {
               className="-mr-2 block cursor-pointer rounded-[6px] p-2 text-foreground md:hidden"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
-              aria-controls="mobile-menu"
+              aria-controls={MENU_ID}
             >
               <span className="relative flex h-5 w-5 items-center justify-center">
                 <span className={cn(barClass, mobileOpen ? "rotate-45" : "-translate-y-1.5")} />

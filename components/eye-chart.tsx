@@ -21,7 +21,7 @@ const EyeChart = ({ className }: { className?: string }) => {
               key={text}
               className={cn(
                 "animate-focus relative text-center font-extrabold whitespace-nowrap text-foreground transition-[filter,color] duration-300 ease-out motion-reduce:transition-none",
-                "group-hover/chart:blur-[2.5px] group-hover/chart:hover:text-primary group-hover/chart:hover:blur-none",
+                "group-hover/chart:blur-[2.5px] group-hover/chart:hover:text-highlight group-hover/chart:hover:blur-none",
                 i === 2 && "mb-[3cqw] border-b-2 border-primary pb-[2cqw]",
                 size
               )}

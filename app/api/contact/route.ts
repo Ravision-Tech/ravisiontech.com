@@ -47,8 +47,8 @@ export async function POST(req: Request) {
 
     const captchaRes = await fetch("https://www.google.com/recaptcha/api/siteverify", {
       method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: `secret=${secretKey}&response=${captchaToken}`,
+      // Encodes the token, so it can't add parameters of its own to the request
+      body: new URLSearchParams({ secret: secretKey!, response: String(captchaToken ?? "") }),
     });
     const captchaData = await captchaRes.json();
 

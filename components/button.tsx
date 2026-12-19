@@ -5,7 +5,8 @@ import ScrollLink from "./scroll-link";
 
 const variants = {
   primary: "bg-primary font-bold text-primary-foreground hover:bg-brand-light",
-  secondary: "border border-border-bolder font-semibold text-muted-foreground hover:border-primary hover:text-primary",
+  secondary:
+    "border border-border-bolder font-semibold text-muted-foreground hover:border-highlight hover:text-highlight",
 };
 
 type CommonProps = {
@@ -23,7 +24,7 @@ const Button = ({ variant = "primary", className, children, ...props }: ButtonPr
   const classes = cn(
     "inline-flex items-center justify-center gap-2 rounded-lg px-8 py-[0.9rem] text-[0.88rem] cursor-pointer select-none",
     "transition-[background-color,border-color,color,opacity,transform] duration-200 active:scale-[0.98]",
-    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight",
     variants[variant],
     className
   );

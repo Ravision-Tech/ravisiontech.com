@@ -1,13 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { CheckIcon, Loader2Icon, SendHorizonalIcon } from "lucide-react";
 import ReCAPTCHA from "react-google-recaptcha";
 import { GoogleReCaptchaProvider, useGoogleReCaptcha } from "react-google-recaptcha-v3";
 
+import RecaptchaNotice from "@/components/contact-form/recaptcha-notice";
 import ServicePicker from "@/components/contact-form/service-picker";
 import LensButton from "@/components/lens-button";
+import { Branding } from "@/lib/branding";
 import { ContactDraft, ContactField, EMPTY_DRAFT, MAX_LENGTH } from "@/lib/helpers/contact-draft";
 import { cn } from "@/lib/utils";
 import { inputClass, labelClass } from "../../lib/helpers/contact-form-field-styles";
@@ -38,6 +39,7 @@ const ContactFormInner = ({ onDraftChange, onFieldFocus, onSent }: ContactFormEv
   const formRef = useRef<HTMLFormElement>(null);
   const recaptchaV2Ref = useRef<ReCAPTCHA>(null);
   const { executeRecaptcha } = useGoogleReCaptcha();
+  const busy = sent || loading;
 
   const submit = useCallback(
     async (captchaToken: string, version: "v2" | "v3") => {
@@ -73,7 +75,15 @@ const ContactFormInner = ({ onDraftChange, onFieldFocus, onSent }: ContactFormEv
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!executeRecaptcha) return;
+    if (busy) return;
+
+    // Ad blockers and some networks block reCAPTCHA
+    if (!executeRecaptcha) {
+      setError(
+        "The spam check couldn't load, so your message wasn't sent. Try turning off your ad blocker and reloading."
+      );
+      return;
+    }
 
     setError(null);
 
@@ -87,7 +97,7 @@ const ContactFormInner = ({ onDraftChange, onFieldFocus, onSent }: ContactFormEv
       try {
         await submit(v2Token, "v2");
       } catch {
-        setError("Something went wrong. Please try again or email us directly.");
+        setError("Something went wrong. Please try again.");
         recaptchaV2Ref.current?.reset();
       } finally {
         setLoading(false);
@@ -100,7 +110,7 @@ const ContactFormInner = ({ onDraftChange, onFieldFocus, onSent }: ContactFormEv
       const v3Token = await executeRecaptcha("contact_form");
       await submit(v3Token, "v3");
     } catch {
-      setError("Something went wrong. Please try again or email us directly.");
+      setError("Something went wrong. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -193,13 +203,17 @@ const ContactFormInner = ({ onDraftChange, onFieldFocus, onSent }: ContactFormEv
 
       <LensButton
         type="submit"
-        code={sent || loading ? undefined : "sendMessage"}
-        disabled={sent || loading}
+        code={busy ? undefined : "sendMessage"}
+        // Not `disabled`, which would drop keyboard focus
+        aria-disabled={busy}
+        onClick={(e: React.MouseEvent) => {
+          if (busy) e.preventDefault();
+        }}
         className={cn(
           "w-full border-none py-4 text-[0.9rem]",
           sent
-            ? "cursor-not-allowed bg-brand-success text-foreground opacity-100 hover:bg-brand-success active:scale-100"
-            : "disabled:cursor-not-allowed disabled:opacity-60"
+            ? "cursor-not-allowed bg-brand-success text-white opacity-100 hover:bg-brand-success active:scale-100"
+            : "aria-disabled:cursor-not-allowed aria-disabled:opacity-60"
         )}
       >
         {sent ? (
@@ -220,20 +234,21 @@ const ContactFormInner = ({ onDraftChange, onFieldFocus, onSent }: ContactFormEv
         )}
       </LensButton>
 
-      {error && <p className="text-center font-mono text-[0.85rem] text-red-500">{error}</p>}
-      <div className="flex flex-row items-center justify-center">
-        <p className="text-[0.8rem] text-muted-foreground">
-          This form is protected by{" "}
-          <Link
-            href="https://www.google.com/recaptcha"
-            target="_blank"
-            className="underline underline-offset-4 transition-colors duration-200 hover:text-primary"
-          >
-            reCAPTCHA
-          </Link>
-          .
-        </p>
+      <div role="alert" className="empty:hidden">
+        {error && (
+          <p className="text-center font-mono text-[0.85rem] text-red-700 dark:text-red-500">
+            {error} You can also{" "}
+            <a href={`mailto:${Branding.Email}`} className="underline underline-offset-4">
+              email us directly
+            </a>
+            .
+          </p>
+        )}
       </div>
+      <p role="status" className="sr-only">
+        {sent && "Message sent"}
+      </p>
+      <RecaptchaNotice />
     </form>
   );
 };

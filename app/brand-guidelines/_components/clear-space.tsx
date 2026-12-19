@@ -17,7 +17,7 @@ const ClearSpace = () => {
     <div className="flex items-center justify-center rounded-2xl border border-border-strong bg-card p-10 max-md:p-6">
       {/* The logomark is 343 by 254, so with its height added on every side the area is 851 by 762 */}
       <div className="relative aspect-[851/762] w-full max-w-[420px] border border-dashed border-border-bolder">
-        <div className="absolute top-1/3 left-[29.85%] h-1/3 w-[40.3%] outline outline-primary outline-dashed">
+        <div className="absolute top-1/3 left-[29.85%] h-1/3 w-[40.3%] outline outline-highlight outline-dashed">
           <Image src={svg} alt={alt} fill unoptimized draggable={false} className="select-none" />
         </div>
         {GAPS.map((gap) => (
@@ -26,7 +26,9 @@ const ClearSpace = () => {
             aria-hidden
             className={cn("absolute flex items-center justify-center border-primary/50", gap)}
           >
-            <span className="font-mono-brand absolute bg-card px-1.5 text-[0.85rem] leading-none text-primary">x</span>
+            <span className="font-mono-brand absolute bg-card px-1.5 text-[0.85rem] leading-none text-highlight">
+              x
+            </span>
           </span>
         ))}
       </div>

@@ -17,10 +17,10 @@ const ScrollLink = ({ href, onClick, children, ...props }: ScrollLinkProps) => {
       const element = document.getElementById(targetId);
 
       if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
+        element.scrollIntoView();
       }
     } else if (hrefString === window.location.pathname) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0 });
     }
   };
 

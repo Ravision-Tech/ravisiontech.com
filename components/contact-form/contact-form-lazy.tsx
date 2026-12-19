@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { SendHorizonalIcon } from "lucide-react";
 
 import type { ContactFormEvents } from "@/components/contact-form/contact-form";
+import RecaptchaNotice from "@/components/contact-form/recaptcha-notice";
 import ServicePicker from "@/components/contact-form/service-picker";
 import { cn } from "@/lib/utils";
 import { inputClass, labelClass } from "../../lib/helpers/contact-form-field-styles";
@@ -49,9 +50,7 @@ const FormSkeleton = () => (
           <SendHorizonalIcon className="w-4" />
         </span>
       </button>
-      <div className="flex flex-row items-center justify-center">
-        <p className="text-[0.8rem] text-muted-foreground">This form is protected by reCAPTCHA.</p>
-      </div>
+      <RecaptchaNotice />
     </div>
   </phantom-ui>
 );

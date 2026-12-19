@@ -162,7 +162,7 @@ const SplitView = () => {
 
 const BinaryCanvas = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const frameRef = useRef<number | undefined>(undefined);
+  const frameRef = useRef(0);
   const dropsRef = useRef<number[]>([]);
 
   useEffect(() => {
@@ -207,10 +207,12 @@ const BinaryCanvas = () => {
 
     // Fast-forward so the rain is already falling on the first frame. Earlier trails would have faded by
     // now, so only the last stretch is painted.
-    for (let step = rows * 6; step > 0; step--) {
-      if (step <= rows) paint();
-      fall();
-    }
+    const fastForward = () => {
+      for (let step = rows * 6; step > 0; step--) {
+        if (step <= rows) paint();
+        fall();
+      }
+    };
 
     let lastStep = 0;
     const draw = (now: number) => {
@@ -223,9 +225,21 @@ const BinaryCanvas = () => {
       frameRef.current = requestAnimationFrame(draw);
     };
 
-    frameRef.current = requestAnimationFrame(draw);
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let started = false;
+    // Never visible on small screens, where the window is hidden
+    const visibility = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frameRef.current);
+      if (!entry.isIntersecting) return;
+      if (!started) fastForward();
+      started = true;
+      if (!still) frameRef.current = requestAnimationFrame(draw);
+    });
+    visibility.observe(canvas);
+
     return () => {
-      if (frameRef.current) cancelAnimationFrame(frameRef.current);
+      visibility.disconnect();
+      cancelAnimationFrame(frameRef.current);
     };
   }, []);
 

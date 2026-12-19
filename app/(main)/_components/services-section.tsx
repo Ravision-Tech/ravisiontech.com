@@ -10,7 +10,7 @@ const ServicesSection = () => {
           <br />
           online presence
           <br />
-          <em className="text-primary not-italic">needs.</em>
+          <em className="text-highlight not-italic">needs.</em>
         </h2>
         <p className="max-w-[340px] self-end text-[0.95rem] leading-[1.75] text-muted-foreground">
           From concept to launch, we handle the full stack, so you can focus on running your business.

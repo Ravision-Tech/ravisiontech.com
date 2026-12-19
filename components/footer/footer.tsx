@@ -13,7 +13,7 @@ const LINKS = [
   { name: "Contact", href: "/#contact" },
   { name: "Brand Guidelines", href: "/brand-guidelines" },
   // { name: "Terms", href: "/terms-and-conditions" },
-  // { name: "Privacy", href: "/privacy-policy" },
+  { name: "Privacy", href: "/privacy-policy" },
 ];
 
 const Footer = () => {
@@ -25,7 +25,7 @@ const Footer = () => {
             <p className="text-[clamp(2.1rem,4.5vw,4rem)] leading-[1.04] font-extrabold tracking-[-0.035em] max-md:text-[2.75rem]">
               Thanks for
               <br />
-              <em className="text-primary not-italic">staring.</em>
+              <em className="text-highlight not-italic">staring.</em>
             </p>
             <nav
               aria-label="Footer"
