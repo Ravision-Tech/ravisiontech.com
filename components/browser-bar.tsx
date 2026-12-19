@@ -18,7 +18,7 @@ const BrowserBar = ({ address, addressClassName, children }: BrowserBarProps) =>
       </div>
       <div
         className={cn(
-          "mx-2 flex h-5 min-w-0 flex-1 items-center gap-1.5 rounded border border-border-muted bg-surface-elevated px-2.5 text-faint",
+          "mx-2 flex h-5 min-w-0 flex-1 items-center gap-1.5 rounded border border-border-muted bg-surface-elevated px-2.5 text-muted-foreground",
           addressClassName
         )}
       >
