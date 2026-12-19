@@ -5,6 +5,8 @@ import CopyEmail from "./copy-email";
 import LensButton from "./lens-button";
 import ScrollLink from "./scroll-link";
 
+export const MENU_ID = "mobile-menu";
+
 const LINKS = [
   { name: "Home", href: "/" },
   { name: "Services", href: "/#services" },
@@ -15,7 +17,7 @@ const LINKS = [
 const MobileMenu = ({ open, onClose }: { open: boolean; onClose: () => void }) => {
   return (
     <div
-      id="mobile-menu"
+      id={MENU_ID}
       inert={!open}
       className={cn(
         // The circle is centered on the menu button
@@ -32,7 +34,7 @@ const MobileMenu = ({ open, onClose }: { open: boolean; onClose: () => void }) =
             href={href}
             onClick={onClose}
             className={cn(
-              "py-2.5 text-[2rem] leading-tight font-extrabold tracking-[-0.03em] text-foreground transition-[opacity,translate,color] duration-500 active:text-primary motion-reduce:transition-none",
+              "py-2.5 text-[2rem] leading-tight font-extrabold tracking-[-0.03em] text-foreground transition-[opacity,translate,color] duration-500 active:text-highlight motion-reduce:transition-none",
               open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
             )}
             style={{ transitionDelay: open ? `${150 + i * 60}ms` : "0ms" }}

@@ -9,7 +9,7 @@ const ContactSection = () => {
           <h2 className="text-[clamp(2.1rem,4.5vw,4rem)] leading-[1.04] font-extrabold tracking-[-0.035em]">
             Your new site
             <br />
-            starts <em className="text-primary not-italic">right here.</em>
+            starts <em className="text-highlight not-italic">right here.</em>
           </h2>
           <div className="flex flex-col gap-2">
             <p className="max-w-[340px] text-[0.95rem] leading-[1.75] text-muted-foreground">

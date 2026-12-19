@@ -48,7 +48,7 @@ const MisuseTiles = () => {
         <li key={rule} tabIndex={0} className="group outline-none">
           <div
             className={cn(
-              "relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-2xl border border-border-strong bg-[#131313] transition-colors duration-500 group-focus-visible:border-primary",
+              "relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-2xl border border-border-strong bg-[#131313] transition-colors duration-500 group-focus-visible:border-highlight",
               tile
             )}
           >
@@ -85,7 +85,7 @@ const MisuseTiles = () => {
           <p className="mt-4 flex items-start gap-2.5 text-[0.92rem] leading-[1.6] text-muted-foreground">
             <span aria-hidden className="relative mt-1 h-4 w-4 shrink-0">
               <XIcon className="absolute inset-0 h-4 w-4 text-[var(--dot-red)] transition-[scale] duration-300 group-hover:scale-0 group-focus:scale-0" />
-              <CheckIcon className="absolute inset-0 h-4 w-4 scale-0 text-primary transition-[scale] duration-300 group-hover:scale-100 group-focus:scale-100" />
+              <CheckIcon className="absolute inset-0 h-4 w-4 scale-0 text-highlight transition-[scale] duration-300 group-hover:scale-100 group-focus:scale-100" />
             </span>
             {rule}
           </p>

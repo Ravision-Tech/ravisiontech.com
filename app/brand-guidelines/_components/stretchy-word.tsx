@@ -67,7 +67,7 @@ const StretchyWord = ({ children }: { children: string }) => {
     <span ref={boxRef} className="relative inline-block px-[0.12em] pb-[0.06em]">
       <span
         className={cn(
-          "inline-block origin-[calc(var(--anchor-x,0)*100%)_calc(var(--anchor-y,0)*100%)] [scale:var(--sx,1)_var(--sy,1)] text-primary",
+          "inline-block origin-[calc(var(--anchor-x,0)*100%)_calc(var(--anchor-y,0)*100%)] [scale:var(--sx,1)_var(--sy,1)] text-highlight",
           !pulling && "transition-[scale]",
           transition
         )}

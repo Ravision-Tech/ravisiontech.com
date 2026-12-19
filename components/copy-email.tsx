@@ -36,9 +36,9 @@ const CopyEmail = () => {
         type="button"
         onClick={copy}
         aria-label={copied ? "Email address copied" : "Copy email address"}
-        className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-dim transition-colors duration-200 hover:bg-surface-elevated hover:text-primary"
+        className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-dim transition-colors duration-200 hover:bg-surface-elevated hover:text-highlight"
       >
-        {copied ? <CheckIcon className="h-4 w-4 text-primary" /> : <CopyIcon className="h-4 w-4" />}
+        {copied ? <CheckIcon className="h-4 w-4 text-highlight" /> : <CopyIcon className="h-4 w-4" />}
       </button>
     </div>
   );

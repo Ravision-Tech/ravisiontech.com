@@ -17,7 +17,7 @@ const HeroSection = () => {
             <br />
             sites worth
             <br />
-            <em className="text-primary not-italic">staring at.</em>
+            <em className="text-highlight not-italic">staring at.</em>
           </h1>
 
           <p

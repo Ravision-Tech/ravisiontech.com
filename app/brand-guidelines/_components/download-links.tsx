@@ -20,10 +20,10 @@ const DownloadLinks = ({ asset, label }: { asset: BrandAsset; label: string }) =
             key={format}
             href={asset[format]}
             download
-            aria-label={`Download ${asset.alt} as ${format.toUpperCase()}`}
             className="group relative flex items-center gap-1.5 py-1 text-foreground outline-none"
           >
-            <DownloadIcon className="h-3.5 w-3.5 text-dim transition-colors duration-300 group-hover:text-primary group-focus-visible:text-primary" />
+            <DownloadIcon className="h-3.5 w-3.5 text-dim transition-colors duration-300 group-hover:text-highlight group-focus-visible:text-highlight" />
+            <span className="sr-only">Download {asset.alt} as</span>
             {format.toUpperCase()}
             <span className="text-dim">{formatSize(asset[format])}</span>
             <CornerBrackets />

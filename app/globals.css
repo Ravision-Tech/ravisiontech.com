@@ -7,7 +7,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-Montserrat);
-  --font-mono: var(--font-ibm-plex-mono);
+  --font-mono: var(--font-jetbrains-mono), monospace;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -41,10 +41,10 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --font-ibm-plex-mono: "IBM Plex Mono", monospace;
 
   /* Brand (solid colors only — rgba variants used via var() in components) */
   --color-brand: var(--brand);
+  --color-highlight: var(--highlight);
   --color-brand-light: var(--brand-light);
   --color-brand-success: var(--brand-success);
 
@@ -63,6 +63,7 @@
   --color-border-strong: var(--border-strong);
   --color-border-scrolled: var(--border-scrolled);
   --color-border-bolder: var(--border-bolder);
+  --color-border-field: var(--border-field);
 
   /* Text shades (beyond shadcn foreground/muted-foreground) */
   --color-dim: var(--text-muted);
@@ -112,6 +113,8 @@
 
   /* Brand */
   --brand: #6fc0ca;
+  /* The accent for text, icons and focus outlines, readable on the theme's background */
+  --highlight: #6fc0ca;
   --brand-light: #a0dde6;
   --brand-success: #1a5c45;
   --brand-glow-sm: rgba(111, 192, 202, 0.07);
@@ -134,6 +137,7 @@
   --border-strong: #2a2a2a;
   --border-scrolled: #2e2e2e;
   --border-bolder: #333333;
+  --border-field: #6a6a6a;
 
   /* Text */
   --text-muted: #808080;
@@ -191,6 +195,8 @@
 
   /* Brand */
   --brand: #6fc0ca;
+  /* The accent for text, icons and focus outlines, readable on the theme's background */
+  --highlight: #23525e;
   --brand-light: #a0dde6;
   --brand-success: #1a5c45;
   --brand-glow-sm: rgba(111, 192, 202, 0.07);
@@ -213,6 +219,7 @@
   --border-strong: #d4d4d4;
   --border-scrolled: #c8c8c8;
   --border-bolder: #b8b8b8;
+  --border-field: #858585;
 
   /* Text */
   --text-muted: #6e6e6e;
@@ -242,7 +249,13 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scrollbar-color: var(--border-field) var(--surface-page);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 /* The size of the lens on buttons. Registered so it can have a transition of its own. */
@@ -270,6 +283,7 @@ html {
     animation: focus 0.9s ease-out backwards;
   }
   @media (prefers-reduced-motion: reduce) {
+    .animate-fade-up,
     .animate-sketch,
     .animate-shine,
     .animate-focus {
@@ -323,16 +337,18 @@ html {
   color: var(--surface-darkest);
 }
 
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 5px;
-}
-::-webkit-scrollbar-track {
-  background: var(--surface-page);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--border-bolder);
-  border-radius: 3px;
+/* Scrollbar, for browsers without scrollbar-color */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--surface-page);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-field);
+    border-radius: 5px;
+  }
 }
 
 phantom-ui:not(:defined) * {
